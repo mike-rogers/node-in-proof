@@ -74,14 +74,14 @@ describe("load()", () => {
 
   it("real demo content: algebra's load covers everything but the isolated methodological postulate", () => {
     const graph = buildGraph(nodes, edges);
-    // algebra reaches every other node except observables-only, which has no
-    // requires edges yet (M1b stage 2) -- 17 nodes total, so 15 descendants.
-    expect(load(graph, "algebra")).toBe(15);
+    // algebra reaches every other node except observables-only, which still
+    // has no requires edges pointing to it (it's a requires-parent of
+    // matrix-mechanics, never a child) -- 20 nodes total, so 18 descendants.
+    expect(load(graph, "algebra")).toBe(18);
     // calculus -> probability-stddev, fourier-analysis, harmonic-oscillator,
-    // and transitively the rest of the trunk plus the quantum evidence/
-    // postulate stage hanging off it (everything except algebra,
-    // complex-numbers, and observables-only).
-    expect(load(graph, "calculus")).toBe(13);
+    // and transitively everything else except algebra, complex-numbers, and
+    // observables-only.
+    expect(load(graph, "calculus")).toBe(16);
   });
 });
 

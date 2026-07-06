@@ -418,5 +418,107 @@
         "body": "Cross-reference a discussion of interpretations of quantum mechanics (e.g. the Wikipedia article on interpretations of quantum mechanics) and identify at least one interpretation that explicitly revisits or rejects the observables-only stance."
       }
     ]
+  },
+  {
+    "id": "matrix-mechanics",
+    "title": "Matrix Mechanics",
+    "type": "math",
+    "cluster": "uncertainty-1927",
+    "summary": "Heisenberg's 1925 formulation: physical quantities are represented by matrices (arrays of numbers), which generally don't commute.",
+    "body": "In July 1925, Werner Heisenberg built a theory of the atom entirely out of observable quantities — spectral line frequencies and intensities — arranged into arrays indexed by pairs of energy levels. Max Born recognized these arrays as matrices, and with Pascual Jordan worked out the full mathematical machinery that autumn (their joint paper is the famous 'three-man paper'). The key departure from classical mechanics: physical quantities like position and momentum become matrices, and matrix multiplication generally does not commute — $AB \\neq BA$ in general, even though ordinary numbers always satisfy $ab=ba$. This non-commutativity is not a mathematical inconvenience to route around; it is the theory's central new feature, and it is the direct technical embodiment of the observables-only stance: quantities are defined by how they act, not by an underlying picture of what they 'are'.",
+    "tiers": {
+      "t1": "Can state that matrix mechanics represents physical quantities as matrices and that matrix multiplication is generally non-commutative, and can identify the error of assuming otherwise or assuming matrix mechanics describes trajectories directly.",
+      "t2": "Can compute individual entries of a matrix product and confirm AB and BA generally differ.",
+      "t3": "Can apply matrix arithmetic to an unfamiliar pair of 2x2 matrices representing physical quantities."
+    },
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Matrix mechanics",
+        "url": "https://en.wikipedia.org/wiki/Matrix_mechanics",
+        "note": "Reference for Heisenberg's 1925 paper and the matrix formalism.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Multiply two matrices in both orders",
+        "kind": "computation",
+        "body": "Pick two 2x2 matrices of your choosing (by hand, or with numpy). Compute both AB and BA, and confirm they generally differ."
+      },
+      {
+        "title": "Cross-check the observables-only connection",
+        "kind": "cross-reference",
+        "body": "Cross-reference a secondary account of Heisenberg's 1925 paper and confirm you can restate why building the theory only from observable quantities naturally leads to matrices rather than single numbers."
+      }
+    ]
+  },
+  {
+    "id": "wave-mechanics",
+    "title": "Wave Mechanics",
+    "type": "math",
+    "cluster": "uncertainty-1927",
+    "summary": "Schrödinger's 1926 formulation: a particle's state is a wavefunction ψ obeying a differential equation, the Schrödinger equation.",
+    "body": "In 1926, Erwin Schrödinger took de Broglie's matter-wave idea seriously as a literal wave equation: a particle's state is described by a wavefunction $\\psi(x,t)$ obeying $i\\hbar\\,\\partial\\psi/\\partial t = \\hat H \\psi$, where for a free particle $\\hat H = -\\frac{\\hbar^2}{2m}\\partial^2/\\partial x^2$. The imaginary unit is not decorative: a plane-wave solution $\\psi=e^{i(kx-\\omega t)}$ requires it, and substituting this solution into the equation recovers the free-particle dispersion relation $\\omega = \\hbar k^2/(2m)$ — the same relation the wave-packets node discusses in general dispersion-relation language, now attached to a specific physical equation. Writing down and solving this equation does not by itself say what $\\psi$ *means*; that interpretive question is the Born rule's job, established in a separate postulate node.",
+    "tiers": {
+      "t1": "Can state that the Schrödinger equation is intrinsically complex (not reducible to a real classical wave equation) and that E and k are linked via the dispersion relation, and can identify the error of assuming ψ itself, rather than |ψ|², is the probability.",
+      "t2": "Can substitute a free-particle plane wave into the Schrödinger equation to recover the dispersion relation, and can normalize a simple wavefunction.",
+      "t3": "Can apply the Schrödinger equation to an unfamiliar simple potential or wavefunction shape."
+    },
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Schrödinger equation",
+        "url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation",
+        "note": "Reference for the equation and the free-particle dispersion relation.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Recover the dispersion relation by hand",
+        "kind": "computation",
+        "body": "Substitute the plane wave ψ=exp(i(kx-ωt)) into the free time-dependent Schrödinger equation by hand (or with a symbolic algebra tool) and confirm you recover ω = ħk²/(2m)."
+      },
+      {
+        "title": "Cross-check the equation's origin",
+        "kind": "cross-reference",
+        "body": "Cross-reference a textbook or Wikipedia account of Schrödinger's 1926 derivation and confirm you can restate why the equation is intrinsically complex rather than a real-valued classical wave equation."
+      }
+    ]
+  },
+  {
+    "id": "same-machine",
+    "title": "The Same Machine",
+    "type": "concept",
+    "cluster": "uncertainty-1927",
+    "summary": "Matrix mechanics and wave mechanics, despite looking totally different, are mathematically equivalent — the same theory in different clothing.",
+    "body": "Matrix mechanics and wave mechanics were developed independently within about a year of each other and look nothing alike: one is an algebra of non-commuting arrays built from observable transition data, the other is a differential equation for a continuous wavefunction. Later in 1926, Schrödinger proved the two are mathematically equivalent — a change of representation, not a change of physics — and every prediction one makes, the other makes identically. Neither formalism is more 'true' than the other; they are the same underlying theory described in two different mathematical languages, a fact that (once the abstract Hilbert-space formulation unifies them further, beyond this tree's current scope) becomes almost a triviality, but which was a real and substantive discovery at the time.",
+    "tiers": {
+      "t1": "Can state that matrix mechanics and wave mechanics are equivalent formalisms, not competing theories, and can identify the error of assuming different-looking math implies different predictions.",
+      "t2": "Can translate a simple quantity (energy, momentum) for a free particle between the wave-mechanics dispersion-relation picture and the matrix-mechanics diagonal-eigenvalue picture, and confirm they agree.",
+      "t3": "Can apply the equivalence to an unfamiliar simple system, checking a result computed one way against the other."
+    },
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Matrix mechanics",
+        "url": "https://en.wikipedia.org/wiki/Matrix_mechanics",
+        "note": "Covers Schrödinger's 1926 proof of equivalence with wave mechanics.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Cross-check the equivalence proof",
+        "kind": "cross-reference",
+        "body": "Cross-reference a textbook or Wikipedia account of Schrödinger's 1926 proof that matrix mechanics and wave mechanics are equivalent, and confirm you can restate what kind of mathematical relationship (a change of representation/basis) connects them."
+      },
+      {
+        "title": "Cross-check a worked example",
+        "kind": "cross-reference",
+        "body": "Cross-reference a textbook's treatment of a simple system (e.g. the harmonic oscillator) solved via both formalisms, and confirm the energy levels reported agree."
+      }
+    ]
   }
 ]

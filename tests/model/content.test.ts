@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { edges, misconceptions, nodes, problems } from "../../src/model/content";
 
 describe("content loader", () => {
-  it("loads the M0 + M1b (stages 1-2) demo content in the expected shape", () => {
-    expect(nodes).toHaveLength(17);
-    expect(edges).toHaveLength(27);
-    expect(problems).toHaveLength(45);
+  it("loads the M0 + M1b (stages 1-3) demo content in the expected shape", () => {
+    expect(nodes).toHaveLength(20);
+    expect(edges).toHaveLength(38);
+    expect(problems).toHaveLength(60);
     expect(misconceptions.length).toBeGreaterThan(0);
   });
 

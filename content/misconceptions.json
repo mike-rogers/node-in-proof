@@ -160,5 +160,59 @@
     "nodeId": "wave-packets",
     "description": "Group velocity is computed as ω/k, the formula for phase velocity, instead of dω/dk.",
     "correction": "Group velocity is the derivative $v_g=d\\omega/dk$, the slope of the dispersion relation — not the ratio ω/k, which is phase velocity."
+  },
+  {
+    "id": "matrix-mechanics-commutativity-misconception",
+    "nodeId": "matrix-mechanics",
+    "description": "Matrix multiplication is assumed to be commutative, so AB is believed to always equal BA.",
+    "correction": "Matrix multiplication is generally non-commutative: AB and BA can differ. This is matrix mechanics' central new feature, not an inconvenience."
+  },
+  {
+    "id": "matrix-mechanics-trajectory-misconception",
+    "nodeId": "matrix-mechanics",
+    "description": "Matrix mechanics is believed to describe electron trajectories or orbits directly.",
+    "correction": "Matrix mechanics deliberately refers only to observable quantities (spectral frequencies and intensities) per the observables-only stance, not unobservable trajectories."
+  },
+  {
+    "id": "matrix-mechanics-scalar-misconception",
+    "nodeId": "matrix-mechanics",
+    "description": "A physical quantity like position or momentum in matrix mechanics is assumed to be represented by a single scalar number, as in classical mechanics.",
+    "correction": "Physical quantities in matrix mechanics are represented by matrices (arrays of numbers), not single scalars."
+  },
+  {
+    "id": "wave-mechanics-no-complex-misconception",
+    "nodeId": "wave-mechanics",
+    "description": "The Schrödinger equation is assumed to be a real-valued classical wave equation with no essential role for complex numbers.",
+    "correction": "The Schrödinger equation has an explicit factor of i; free-particle solutions like $e^{i(kx-\\omega t)}$ are intrinsically complex, not a real classical wave."
+  },
+  {
+    "id": "wave-mechanics-energy-wavelength-misconception",
+    "nodeId": "wave-mechanics",
+    "description": "Energy E and wavenumber k for a free particle are assumed to be independent, freely-choosable parameters.",
+    "correction": "E and k are linked by the dispersion relation $E=\\hbar^2k^2/(2m)$ that falls out of substituting the plane wave into the Schrödinger equation — they are not independent."
+  },
+  {
+    "id": "wave-mechanics-psi-vs-psi-squared-misconception",
+    "nodeId": "wave-mechanics",
+    "description": "The wavefunction ψ itself is assumed to directly be a probability.",
+    "correction": "Per the Born rule, it is $|\\psi|^2$ (integrated over a region) that gives a probability, not ψ itself, which can even be complex-valued."
+  },
+  {
+    "id": "same-machine-competing-theories-misconception",
+    "nodeId": "same-machine",
+    "description": "Matrix mechanics and wave mechanics are assumed to be two competing, incompatible theories rather than equivalent formalisms.",
+    "correction": "Schrödinger proved in 1926 that the two are mathematically equivalent — the same underlying theory in different mathematical representations."
+  },
+  {
+    "id": "same-machine-different-predictions-misconception",
+    "nodeId": "same-machine",
+    "description": "Because matrix mechanics and wave mechanics look completely different (matrices vs. a differential equation), they are assumed to make different experimental predictions.",
+    "correction": "Despite the very different mathematical appearance, the two formalisms make identical predictions for every measurable quantity."
+  },
+  {
+    "id": "same-machine-more-fundamental-misconception",
+    "nodeId": "same-machine",
+    "description": "One formalism (often wave mechanics, being more visualizable) is assumed to be more fundamentally 'true' than the other.",
+    "correction": "Neither formalism is more fundamental; they are equivalent representations of the same theory, related by a change of representation."
   }
 ]

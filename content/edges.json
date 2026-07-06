@@ -187,5 +187,82 @@
     "kind": "supports",
     "weight": 4,
     "note": "Born's own original motivating context (1926 collision theory), an interpretive application rather than a direct, independent measurement of a probability."
+  },
+  {
+    "from": "algebra",
+    "to": "matrix-mechanics",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Matrix-entry arithmetic is algebraic manipulation."
+  },
+  {
+    "from": "complex-numbers",
+    "to": "matrix-mechanics",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Matrix entries in matrix mechanics are generally complex."
+  },
+  {
+    "from": "superposition",
+    "to": "matrix-mechanics",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "The linear-algebra structure matrix mechanics relies on is the same linearity superposition establishes."
+  },
+  {
+    "from": "observables-only",
+    "to": "matrix-mechanics",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Matrix mechanics is the technical realization of the observables-only methodological stance."
+  },
+  {
+    "from": "de-broglie",
+    "to": "wave-mechanics",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Schrodinger's equation takes de Broglie's matter-wave idea seriously as a literal wave equation."
+  },
+  {
+    "from": "superposition",
+    "to": "wave-mechanics",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "The Schrodinger equation is linear; its solution space relies on superposition."
+  },
+  {
+    "from": "wave-packets",
+    "to": "wave-mechanics",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Localized solutions of the Schrodinger equation are wave packets built from its plane-wave solutions."
+  },
+  {
+    "from": "fourier-analysis",
+    "to": "wave-mechanics",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "General solutions are built by Fourier synthesis of plane-wave solutions."
+  },
+  {
+    "from": "born-rule",
+    "to": "wave-mechanics",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Interpreting what a solved wavefunction means requires the Born rule already established; the equation itself doesn't say what psi means."
+  },
+  {
+    "from": "matrix-mechanics",
+    "to": "same-machine",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Understanding the equivalence requires already knowing both formalisms it relates."
+  },
+  {
+    "from": "wave-mechanics",
+    "to": "same-machine",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Understanding the equivalence requires already knowing both formalisms it relates."
   }
 ]

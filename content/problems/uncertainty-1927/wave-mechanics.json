@@ -1,0 +1,174 @@
+[
+  {
+    "id": "wave-mechanics-t1-complex",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "wave-mechanics",
+    "exercises": {
+      "wave-mechanics": 1
+    },
+    "params": {},
+    "statement": "Does the time-dependent Schr\u00f6dinger equation require complex numbers, or can \u03c8 always be taken purely real?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{It requires complex numbers --- the equation has an explicit } i",
+        "correct": true
+      },
+      {
+        "latex": "\\psi \\text{ can always be taken as a real-valued function, like a classical wave}",
+        "correct": false,
+        "misconceptionId": "wave-mechanics-no-complex-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "wave-mechanics-t1-dispersion",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "wave-mechanics",
+    "exercises": {
+      "wave-mechanics": 1
+    },
+    "params": {},
+    "statement": "For a free particle with wavefunction $e^{i(kx-\\omega t)}$, how are energy E and wavenumber k related?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct relation.",
+        "expr": "hbar**2*k**2/(2*m)",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "E = \\hbar^2k^2/(2m) \\text{ --- linked via the dispersion relation}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{E and k are independent; you can pick either freely}",
+        "correct": false,
+        "misconceptionId": "wave-mechanics-energy-wavelength-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "wave-mechanics-t1-psi-squared",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "wave-mechanics",
+    "exercises": {
+      "wave-mechanics": 1
+    },
+    "params": {},
+    "statement": "What does the wavefunction \u03c8 itself directly represent, per the Born rule?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{Nothing directly measurable by itself --- it is } |\\psi|^2 \\text{ that gives a probability density}",
+        "correct": true
+      },
+      {
+        "latex": "\\psi \\text{ itself is the probability of finding the particle}",
+        "correct": false,
+        "misconceptionId": "wave-mechanics-psi-vs-psi-squared-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "wave-mechanics-t2-dispersion-relation",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "wave-mechanics",
+    "exercises": {
+      "wave-mechanics": 1
+    },
+    "params": {
+      "k": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "statement": "A free particle has plane-wave wavefunction $\\psi = e^{i(kx-\\omega t)}$, given $k={{k}}$. Substitute into $i\\hbar\\,\\partial\\psi/\\partial t = -\\frac{\\hbar^2}{2m}\\partial^2\\psi/\\partial x^2$ and solve for \u03c9(k).",
+    "solution": [
+      {
+        "id": "dpsi_dt",
+        "prompt": "Differentiate \u03c8 with respect to t.",
+        "expr": "-I*omega*exp(I*(k*x - omega*t))",
+        "grade": "symbolic"
+      },
+      {
+        "id": "d2psi_dx2",
+        "prompt": "Differentiate \u03c8 twice with respect to x.",
+        "expr": "-k**2*exp(I*(k*x - omega*t))",
+        "grade": "symbolic"
+      },
+      {
+        "id": "omega_of_k",
+        "prompt": "Using i*hbar*(dpsi_dt) = -(hbar^2/(2m))*(d2psi_dx2) and cancelling the common exponential factor, solve for omega(k).",
+        "expr": "hbar*k**2/(2*m)",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "wave-mechanics-t2-normalization",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "wave-mechanics",
+    "exercises": {
+      "wave-mechanics": 1
+    },
+    "params": {
+      "L": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "statement": "A wavefunction is constant, $\\psi(x) = A$, on the interval $[0, L]$ with $L={{L}}$, and zero elsewhere. Normalize it.",
+    "solution": [
+      {
+        "id": "normalization_condition",
+        "prompt": "Write the normalization integral \u222b\u2080\u1d38|\u03c8|\u00b2dx in terms of A and L.",
+        "expr": "A**2*L",
+        "grade": "symbolic"
+      },
+      {
+        "id": "solve_for_A",
+        "prompt": "Set the normalization integral equal to 1 and solve for A (the positive root).",
+        "expr": "1/sqrt(L)",
+        "grade": "numeric",
+        "tolerance": 1e-09
+      }
+    ],
+    "verified": true
+  }
+]

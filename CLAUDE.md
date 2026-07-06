@@ -15,55 +15,51 @@ ARCHITECTURE.md before touching the data model, grading, or tracing code.
 
 ## Current state
 
-**M0 + M1a + M1b (stages 1-2) landed.** The command contract below is real,
+**M0 + M1a + M1b (stages 1-3) landed.** The command contract below is real,
 the app shell has real Map/node-detail UI, and vertical-1 (ARCHITECTURE.md
-§10.1) now has its classical/math trunk *and* its quantum evidence/postulate
-layer authored. Still missing from vertical 1: the formalism-equivalence
-nodes (`matrix-mechanics`/`wave-mechanics`/`same-machine`), the three dead
-ends, and the `uncertainty-principle` capstone (with its postulate audit).
+§10.1) now has its classical/math trunk, quantum evidence/postulate layer,
+*and* formalism-equivalence trio authored. Still missing from vertical 1:
+the three dead ends and the `uncertainty-principle` capstone (with its
+postulate audit) — deliberately deferred together, since `exact-trajectories`'s
+`killedBy` field is supposed to name the capstone, which doesn't exist yet.
 Concretely:
 
 - `/content/schema/*.schema.json` (draft 2020-12) for all six content types
   (node, edge, person, codex, misconception, problem).
-- Content: 17 nodes, cluster `uncertainty-1927` for everything vertical-1-
-  specific (ARCHITECTURE.md §10.1's own name for this cluster — stage 1
-  originally used `vertical-1-uncertainty`, corrected in stage 2; `cluster`
-  is a grouping label, not a referential id, so renaming it wasn't an
-  invariant-2 violation) plus `foundations-math` for the shared
-  `algebra`/`calculus`/`complex-numbers` foundation. Stage 1's 6-node
-  classical/math trunk (`probability-stddev`, `fourier-analysis`,
-  `fourier-uncertainty`, `harmonic-oscillator`, `superposition`,
-  `wave-packets`) plus stage 2's 8-node quantum evidence/postulate layer:
-  4 `evidence` (`youngs-double-slit`, `photoelectric-effect`,
-  `davisson-germer`, `scattering-counts`) and 4 `postulate`
-  (`planck-einstein-relation`, `de-broglie`, `born-rule`, `observables-only`
-  — the last one `subtype: methodological`, `status: relaxed`, per
-  ARCHITECTURE.md's own named example). 27 edges: 22 `requires` + 5
-  `supports` (all with `weight`+`note`; the `planck-einstein-relation`→
-  `de-broglie` weight-2 edge is ARCHITECTURE.md §2.2's own verbatim
-  calibration example). `de-broglie` carries a `modern`-basis override
-  (`type: math`) — the basis-toggle flagship node, confirmed visually
-  switching color on toggle. Evidence/postulate nodes are "lightly
-  assessable" (invariant 5): ≥2 checkpoints each, no problems/
-  misconceptions required, so problem/misconception counts are unchanged
-  from stage 1 (27 misconceptions, 45 problems, all `verified: true`). No
-  people/codex content yet — drama layer is M4.
-  **Judgment calls worth a human read** (see the M1b-stage-2 plan for full
-  reasoning): all 5 `supports` weights; the `requires`/`supports` direction
-  pattern (evidence-first vs. postulate-first, chosen per whether the
-  evidence predates or postdates the postulate it bears on);
-  `observables-only`'s methodological/relaxed framing and lack of
-  `supports`/`requires` edges; `planck-einstein-relation` scoped
+- Content: 20 nodes, cluster `uncertainty-1927` for everything vertical-1-
+  specific (ARCHITECTURE.md §10.1's own name for this cluster) plus
+  `foundations-math` for the shared `algebra`/`calculus`/`complex-numbers`
+  foundation. Stage 1's 6-node classical/math trunk, stage 2's 8-node
+  quantum evidence/postulate layer (4 `evidence`, 4 `postulate` — see
+  below), and stage 3's 3-node formalism-equivalence trio: `matrix-mechanics`
+  and `wave-mechanics` (`math`), `same-machine` (`concept`, the equivalence
+  claim). 38 edges: 33 `requires` + 5 `supports`. `de-broglie` carries a
+  `modern`-basis override (`type: math`) — the basis-toggle flagship node,
+  confirmed visually switching color on toggle. Stage 3 is full-assessable
+  (checkpoints/tiers/3 T1/2 T2 each, same shape as stage 1): 36
+  misconceptions, 60 problems, all `verified: true`. No people/codex content
+  yet — drama layer is M4.
+  **Judgment calls worth a human read**: from stage 2 (see that plan for
+  full reasoning) — all 5 `supports` weights; the `requires`/`supports`
+  direction pattern (evidence-first vs. postulate-first); `observables-only`'s
+  methodological/relaxed framing; `planck-einstein-relation` scoped
   specifically to Einstein's 1905 light-quantum claim, not Planck's 1900
-  blackbody-oscillator quantization (deferred to the separate
-  ultraviolet-catastrophe cluster, §10.4).
+  blackbody quantization. From stage 3 (see that plan) — `observables-only`→
+  `matrix-mechanics` (matrix mechanics as the technical realization of that
+  methodological stance) and `born-rule`→`wave-mechanics` (needed to
+  *interpret* a solved wavefunction, not to write the equation down);
+  `same-machine`'s T2 problems are intentionally simple same-number
+  "translation" exercises, not a full change-of-basis derivation.
 - `scripts/validate.py`: schema validation, referential integrity, `requires`
   acyclicity, `exercises` weight sums, per-node invariant-5 minimums
   (branching correctly on evidence/postulate's lighter requirement), MCQ
   misconception coverage. Green.
 - `scripts/verify_problems.py`: SymPy-executes every faded-worked solution
-  path across 50 sampled param draws per template, stamps `verified: true` in
-  place. Green (45/45 verified, unchanged by stage 2 — no new problems).
+  path across 50 sampled param draws per template, stamps `verified: true`
+  in place. Green (60/60 verified). Stage 3 included the project's first
+  differentiation of a complex exponential w.r.t. two different variables
+  (the `wave-mechanics` plane-wave dispersion-relation problem) — verified
+  clean on the first pass, no `verify_problems.py` changes needed.
 - App shell (Vite + TS strict + React): `src/model/content.ts` loads
   `/content/**` via `import.meta.glob` and ajv-validates in dev mode;
   `src/model/graph.ts` has `buildGraph`/`isAcyclic`/`topologicalSort`/`load`/
@@ -84,27 +80,34 @@ Concretely:
   `npm run build` is zero-TS-error clean (large-chunk warning from
   elkjs+KaTeX, not yet code-split — fine at this scale, revisit if it grows).
 - vitest: `tests/model/graph.test.ts` (acyclicity + `load` + `effectiveType`,
-  real content and synthetic graphs — `load(algebra)`=15, `load(calculus)`=13
-  against the current 17-node graph, hand-verified), `tests/model/content.test.ts`,
-  `tests/model/layout.test.ts`, `tests/model/problemPreview.test.ts`. Green
-  (15 tests). Component rendering (DagCanvas/NodeDetail/basis toggle) is
-  verified manually via a headless Playwright pass, not vitest.
+  real content and synthetic graphs — `load(algebra)`=18, `load(calculus)`=16
+  against the current 20-node graph, hand-verified against the edge list
+  before writing the assertions each of the last two stages, matched on the
+  first run both times), `tests/model/content.test.ts`, `tests/model/layout.test.ts`,
+  `tests/model/problemPreview.test.ts`. Green (15 tests). Component
+  rendering (DagCanvas/NodeDetail/basis toggle) is verified manually via a
+  headless Playwright pass, not vitest. Note for that pass: Playwright's
+  `page.click("text=...")` was observed to hang waiting on a button that
+  direct state reads confirmed was genuinely enabled — a locator/
+  actionability quirk, not an app bug; use `getByRole(...).click({force:true})`
+  instead if it recurs.
 
 Deferred to later milestones (not yet built, don't assume they exist):
 fog-of-war/unlock gating, bronze/silver standing rings, `frontier()`
 (all need Dexie/`UserState`, M3), time-scrub slider (explicitly stretch),
 drama pins/real codex content (M4), grading/ECF/`LatexInput`/`ProblemPlayer`
 interactivity (M2). The "light conceptual checks" invariant-5 interpretation
-for evidence/postulate/deadend nodes (`checkpoints.length >= 2`) is now
-exercised by real content (this stage) but still worth confirming once dead
-ends land, since their "what killed this?" framing is a distinct case from
-evidence/postulate's checkpoints. Next up in vertical 1: formalism
-equivalence (`matrix-mechanics`, `wave-mechanics`, `same-machine`), the
-three dead ends (`psi-as-real-wave`, `exact-trajectories`,
-`heisenberg-microscope`), and the `uncertainty-principle` capstone — the
-capstone PR needs the postulate audit invariant 7 requires (list every
-postulate the derivation consumes: `planck-einstein-relation`, `de-broglie`,
-`born-rule`, at minimum).
+for evidence/postulate/deadend nodes (`checkpoints.length >= 2`) is exercised
+by real evidence/postulate content but still worth confirming once dead ends
+land, since their "what killed this?" framing is a distinct case. Next up in
+vertical 1 — the last stage: the three dead ends (`psi-as-real-wave`,
+`exact-trajectories`, `heisenberg-microscope`) and the `uncertainty-principle`
+capstone, landed together (deliberately not before now) because
+`exact-trajectories`'s `killedBy` names the capstone, which didn't exist
+until this stage could write it. The capstone PR needs the postulate audit
+invariant 7 requires (list every postulate the derivation consumes:
+`planck-einstein-relation`, `de-broglie`, `born-rule`, at minimum) — flag it
+`PHYSICS-REVIEW` per CLAUDE.md's own instructions.
 
 `npm audit` currently flags a moderate-severity `esbuild`/dev-server
 advisory via the `vite@5`/`vitest@2` toolchain (dev-server-only, not a

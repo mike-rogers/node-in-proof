@@ -1,0 +1,211 @@
+[
+  {
+    "id": "matrix-mechanics-t1-commutativity",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "matrix-mechanics",
+    "exercises": {
+      "matrix-mechanics": 1
+    },
+    "params": {},
+    "statement": "In matrix mechanics, if A and B represent two physical quantities, is AB always equal to BA?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{No --- matrix multiplication is generally non-commutative}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{Yes, multiplication order never matters}",
+        "correct": false,
+        "misconceptionId": "matrix-mechanics-commutativity-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "matrix-mechanics-t1-trajectories",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "matrix-mechanics",
+    "exercises": {
+      "matrix-mechanics": 1
+    },
+    "params": {},
+    "statement": "Does matrix mechanics describe electrons following specific orbits or trajectories?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{No --- it only relates observable quantities like spectral frequencies, not unobservable trajectories}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{Yes, it computes precise electron orbits}",
+        "correct": false,
+        "misconceptionId": "matrix-mechanics-trajectory-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "matrix-mechanics-t1-representation",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "matrix-mechanics",
+    "exercises": {
+      "matrix-mechanics": 1
+    },
+    "params": {},
+    "statement": "In matrix mechanics, how is a physical quantity like position represented?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "1",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{As a matrix (an array of numbers), not a single scalar}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{As a single real number, just like in classical mechanics}",
+        "correct": false,
+        "misconceptionId": "matrix-mechanics-scalar-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "matrix-mechanics-t2-product-entries",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "matrix-mechanics",
+    "exercises": {
+      "matrix-mechanics": 1
+    },
+    "params": {
+      "a": {
+        "min": -5,
+        "max": 5
+      },
+      "b": {
+        "min": -5,
+        "max": 5
+      },
+      "c": {
+        "min": -5,
+        "max": 5
+      },
+      "d": {
+        "min": -5,
+        "max": 5
+      },
+      "e": {
+        "min": -5,
+        "max": 5
+      },
+      "f": {
+        "min": -5,
+        "max": 5
+      },
+      "g": {
+        "min": -5,
+        "max": 5
+      },
+      "h": {
+        "min": -5,
+        "max": 5
+      }
+    },
+    "statement": "Let $A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ and $B=\\begin{pmatrix}e&f\\\\g&h\\end{pmatrix}$, given $a={{a}}$, $b={{b}}$, $c={{c}}$, $d={{d}}$, $e={{e}}$, $f={{f}}$, $g={{g}}$, $h={{h}}$. Compute the (1,1) and (1,2) entries of the product $AB$.",
+    "solution": [
+      {
+        "id": "ab_11",
+        "prompt": "Compute the (1,1) entry of AB: a*e + b*g.",
+        "expr": "a*e + b*g",
+        "grade": "symbolic"
+      },
+      {
+        "id": "ab_12",
+        "prompt": "Compute the (1,2) entry of AB: a*f + b*h.",
+        "expr": "a*f + b*h",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "matrix-mechanics-t2-noncommutativity",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "matrix-mechanics",
+    "exercises": {
+      "matrix-mechanics": 1
+    },
+    "params": {
+      "a": {
+        "min": -5,
+        "max": 5
+      },
+      "b": {
+        "min": -5,
+        "max": 5
+      },
+      "c": {
+        "min": -5,
+        "max": 5
+      },
+      "e": {
+        "min": -5,
+        "max": 5
+      },
+      "f": {
+        "min": -5,
+        "max": 5
+      },
+      "g": {
+        "min": -5,
+        "max": 5
+      }
+    },
+    "statement": "Using the same $A$ and $B$ as before (only the entries needed here are shown), given $a={{a}}$, $b={{b}}$, $c={{c}}$, $e={{e}}$, $f={{f}}$, $g={{g}}$, compute the (1,1) entry of $AB$, the (1,1) entry of $BA$, and their difference.",
+    "solution": [
+      {
+        "id": "ab_11",
+        "prompt": "Compute the (1,1) entry of AB: a*e + b*g.",
+        "expr": "a*e + b*g",
+        "grade": "symbolic"
+      },
+      {
+        "id": "ba_11",
+        "prompt": "Compute the (1,1) entry of BA: e*a + f*c.",
+        "expr": "e*a + f*c",
+        "grade": "symbolic"
+      },
+      {
+        "id": "difference",
+        "prompt": "Compute AB's (1,1) entry minus BA's (1,1) entry, confirming it's generally nonzero.",
+        "expr": "ab_11 - ba_11",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  }
+]

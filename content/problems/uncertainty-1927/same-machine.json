@@ -1,0 +1,167 @@
+[
+  {
+    "id": "same-machine-t1-competing-theories",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "same-machine",
+    "exercises": {
+      "same-machine": 1
+    },
+    "params": {},
+    "statement": "Are matrix mechanics and wave mechanics two different, competing theories of quantum phenomena?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{No --- they are mathematically equivalent, the same theory in different representations}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{Yes, they are separate rival theories that happen to agree occasionally}",
+        "correct": false,
+        "misconceptionId": "same-machine-competing-theories-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "same-machine-t1-different-predictions",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "same-machine",
+    "exercises": {
+      "same-machine": 1
+    },
+    "params": {},
+    "statement": "Since matrix mechanics and wave mechanics look completely different (matrices vs. a differential equation), do they make different experimental predictions?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{No --- despite the different mathematical clothing, they make identical predictions}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{Yes, different math means different predictions}",
+        "correct": false,
+        "misconceptionId": "same-machine-different-predictions-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "same-machine-t1-more-fundamental",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "same-machine",
+    "exercises": {
+      "same-machine": 1
+    },
+    "params": {},
+    "statement": "Is one of matrix mechanics or wave mechanics more 'fundamentally true' than the other?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{No --- they are equivalent representations of the same theory; neither is more fundamental}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{Yes, wave mechanics is the `real' theory and matrix mechanics is just a trick}",
+        "correct": false,
+        "misconceptionId": "same-machine-more-fundamental-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "same-machine-t2-energy-translation",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "same-machine",
+    "exercises": {
+      "same-machine": 1
+    },
+    "params": {
+      "k": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "statement": "A free particle has wavenumber $k={{k}}$. Compute its energy via the wave-mechanics dispersion relation, then state the matrix-mechanics diagonal Hamiltonian eigenvalue for the same state.",
+    "solution": [
+      {
+        "id": "energy_wave",
+        "prompt": "Compute the energy via the wave-mechanics dispersion relation E = hbar^2 k^2 / (2m).",
+        "expr": "hbar**2*k**2/(2*m)",
+        "grade": "symbolic"
+      },
+      {
+        "id": "energy_matrix",
+        "prompt": "In the matrix-mechanics picture, the Hamiltonian is diagonal in the momentum eigenbasis; this state's diagonal entry must equal the same physical energy. Write it.",
+        "expr": "energy_wave",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "same-machine-t2-momentum-translation",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "same-machine",
+    "exercises": {
+      "same-machine": 1
+    },
+    "params": {
+      "k": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "statement": "A free particle has wavenumber $k={{k}}$. Compute its momentum via the de Broglie relation, then state the matrix-mechanics diagonal momentum eigenvalue for the same state.",
+    "solution": [
+      {
+        "id": "momentum_wave",
+        "prompt": "Compute the momentum via p = hbar*k.",
+        "expr": "hbar*k",
+        "grade": "symbolic"
+      },
+      {
+        "id": "momentum_matrix",
+        "prompt": "In the matrix-mechanics picture, the momentum matrix is diagonal in this basis; this state's diagonal entry must equal the same physical momentum. Write it.",
+        "expr": "momentum_wave",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  }
+]
