@@ -7,7 +7,7 @@ describe("computeLayout()", () => {
     const requiresEdges = edges.filter((e) => e.kind === "requires");
     const layout = await computeLayout(nodes, requiresEdges);
 
-    expect(Object.keys(layout).sort()).toEqual(["algebra", "calculus", "complex-numbers"].sort());
+    expect(Object.keys(layout).sort()).toEqual(nodes.map((n) => n.id).sort());
 
     for (const node of nodes) {
       const l = layout[node.id];

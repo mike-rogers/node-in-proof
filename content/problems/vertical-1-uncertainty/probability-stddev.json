@@ -1,0 +1,202 @@
+[
+  {
+    "id": "stddev-t1-variance-to-sigma",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "probability-stddev",
+    "exercises": {
+      "probability-stddev": 1
+    },
+    "params": {},
+    "statement": "If a distribution has variance 16, what is its standard deviation?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct standard deviation.",
+        "expr": "4",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "4",
+        "correct": true
+      },
+      {
+        "latex": "16",
+        "correct": false,
+        "misconceptionId": "stddev-variance-confusion"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "stddev-t1-variance-formula",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "probability-stddev",
+    "exercises": {
+      "probability-stddev": 1
+    },
+    "params": {},
+    "statement": "Which is the correct formula for the variance of values $x$ with mean $\\mu$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct formula.",
+        "expr": "(x-mu)**2",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\langle (x-\\mu)^2 \\rangle",
+        "correct": true
+      },
+      {
+        "latex": "\\langle x - \\mu \\rangle",
+        "correct": false,
+        "misconceptionId": "stddev-forgot-squaring-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "stddev-t1-interpretation",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "probability-stddev",
+    "exercises": {
+      "probability-stddev": 1
+    },
+    "params": {},
+    "statement": "A distribution has standard deviation \u03c3 = 10. What does this tell you?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct interpretation.",
+        "expr": "10",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{Individual values typically deviate from the mean by about } 10",
+        "correct": true
+      },
+      {
+        "latex": "\\text{The mean itself is uncertain by about } 10",
+        "correct": false,
+        "misconceptionId": "stddev-spread-vs-mean-uncertainty-confusion"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "stddev-t2-two-outcome",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "probability-stddev",
+    "exercises": {
+      "probability-stddev": 1
+    },
+    "params": {
+      "x1": {
+        "min": -9,
+        "max": 9
+      },
+      "x2": {
+        "min": -9,
+        "max": 9
+      },
+      "p": {
+        "set": [
+          0.25,
+          0.5,
+          0.75
+        ]
+      }
+    },
+    "statement": "A distribution takes value $x_1={{x1}}$ with probability $p={{p}}$ and value $x_2={{x2}}$ with probability $1-p$. Compute its mean, variance, and standard deviation.",
+    "solution": [
+      {
+        "id": "mean",
+        "prompt": "Compute the mean \u27e8x\u27e9 = p\u00b7x1 + (1-p)\u00b7x2.",
+        "expr": "p*x1 + (1-p)*x2",
+        "grade": "symbolic"
+      },
+      {
+        "id": "mean_square",
+        "prompt": "Compute \u27e8x\u00b2\u27e9 = p\u00b7x1\u00b2 + (1-p)\u00b7x2\u00b2.",
+        "expr": "p*x1**2 + (1-p)*x2**2",
+        "grade": "symbolic"
+      },
+      {
+        "id": "variance",
+        "prompt": "Compute the variance = \u27e8x\u00b2\u27e9 - \u27e8x\u27e9\u00b2.",
+        "expr": "mean_square - mean**2",
+        "grade": "symbolic"
+      },
+      {
+        "id": "stddev",
+        "prompt": "Compute the standard deviation = \u221avariance.",
+        "expr": "sqrt(variance)",
+        "grade": "numeric",
+        "tolerance": 1e-09
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "stddev-t2-three-outcome-uniform",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "probability-stddev",
+    "exercises": {
+      "probability-stddev": 1
+    },
+    "params": {
+      "x1": {
+        "min": -9,
+        "max": 9
+      },
+      "x2": {
+        "min": -9,
+        "max": 9
+      },
+      "x3": {
+        "min": -9,
+        "max": 9
+      }
+    },
+    "statement": "A distribution takes each of the values $x_1={{x1}}$, $x_2={{x2}}$, $x_3={{x3}}$ with equal probability $1/3$. Compute its mean, variance, and standard deviation.",
+    "solution": [
+      {
+        "id": "mean",
+        "prompt": "Compute the mean \u27e8x\u27e9 = (x1+x2+x3)/3.",
+        "expr": "(x1+x2+x3)/3",
+        "grade": "symbolic"
+      },
+      {
+        "id": "mean_square",
+        "prompt": "Compute \u27e8x\u00b2\u27e9 = (x1\u00b2+x2\u00b2+x3\u00b2)/3.",
+        "expr": "(x1**2+x2**2+x3**2)/3",
+        "grade": "symbolic"
+      },
+      {
+        "id": "variance",
+        "prompt": "Compute the variance = \u27e8x\u00b2\u27e9 - \u27e8x\u27e9\u00b2.",
+        "expr": "mean_square - mean**2",
+        "grade": "symbolic"
+      },
+      {
+        "id": "stddev",
+        "prompt": "Compute the standard deviation = \u221avariance.",
+        "expr": "sqrt(variance)",
+        "grade": "numeric",
+        "tolerance": 1e-09
+      }
+    ],
+    "verified": true
+  }
+]

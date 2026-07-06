@@ -72,10 +72,14 @@ describe("load()", () => {
     expect(load(graph, "e")).toBe(0);
   });
 
-  it("real demo content: algebra's load covers both its children", () => {
+  it("real demo content: algebra's load covers the whole trunk", () => {
     const graph = buildGraph(nodes, edges);
-    expect(load(graph, "algebra")).toBe(2); // calculus, complex-numbers
-    expect(load(graph, "calculus")).toBe(0);
+    // algebra -> {calculus, complex-numbers, probability-stddev} -> ... -> every
+    // other node in the vertical-1 classical/math trunk (M1b stage 1).
+    expect(load(graph, "algebra")).toBe(8);
+    // calculus -> probability-stddev, fourier-analysis, harmonic-oscillator,
+    // and transitively fourier-uncertainty, wave-packets, superposition.
+    expect(load(graph, "calculus")).toBe(6);
   });
 });
 

@@ -1,0 +1,179 @@
+[
+  {
+    "id": "wave-packet-t1-phase-group-velocity",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "wave-packets",
+    "exercises": {
+      "wave-packets": 1
+    },
+    "params": {},
+    "statement": "For a dispersive medium (\u03c9(k) not proportional to k), how do phase velocity and group velocity generally compare?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct comparison.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{They are generally different}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{They are always identical, regardless of dispersion}",
+        "correct": false,
+        "misconceptionId": "wave-packet-phase-group-velocity-confusion"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "wave-packet-t1-single-frequency",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "wave-packets",
+    "exercises": {
+      "wave-packets": 1
+    },
+    "params": {},
+    "statement": "What builds a localized wave packet?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct description.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{Superposing many sinusoidal waves across a spread of frequencies/wavenumbers}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{A single sinusoidal wave of one exact frequency}",
+        "correct": false,
+        "misconceptionId": "wave-packet-single-frequency-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "wave-packet-t1-group-velocity-formula",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "wave-packets",
+    "exercises": {
+      "wave-packets": 1
+    },
+    "params": {},
+    "statement": "What is the formula for group velocity?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct formula.",
+        "expr": "1",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "v_g = d\\omega/dk",
+        "correct": true
+      },
+      {
+        "latex": "v_g = \\omega/k",
+        "correct": false,
+        "misconceptionId": "wave-packet-group-velocity-formula-error"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "wave-packet-t2-linear-dispersion",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "wave-packets",
+    "exercises": {
+      "wave-packets": 1
+    },
+    "params": {
+      "c": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "statement": "A non-dispersive medium has dispersion relation $\\omega(k) = c k$, given $c={{c}}$. Compute the phase velocity and group velocity.",
+    "solution": [
+      {
+        "id": "omega_k",
+        "prompt": "Write \u03c9(k) = c\u00b7k.",
+        "expr": "c*k",
+        "grade": "symbolic"
+      },
+      {
+        "id": "v_phase",
+        "prompt": "Compute the phase velocity v_p = \u03c9(k)/k.",
+        "expr": "omega_k/k",
+        "grade": "symbolic"
+      },
+      {
+        "id": "v_group",
+        "prompt": "Compute the group velocity v_g = d\u03c9/dk (differentiate \u03c9(k)=ck with respect to k).",
+        "expr": "c",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "wave-packet-t2-quadratic-dispersion",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "wave-packets",
+    "exercises": {
+      "wave-packets": 1
+    },
+    "params": {
+      "a": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "statement": "A dispersive medium has dispersion relation $\\omega(k) = a k^2$, given $a={{a}}$. Compute the phase velocity and group velocity, and note that they differ.",
+    "solution": [
+      {
+        "id": "omega_k",
+        "prompt": "Write \u03c9(k) = a\u00b7k\u00b2.",
+        "expr": "a*k**2",
+        "grade": "symbolic"
+      },
+      {
+        "id": "v_phase",
+        "prompt": "Compute the phase velocity v_p = \u03c9(k)/k.",
+        "expr": "omega_k/k",
+        "grade": "symbolic"
+      },
+      {
+        "id": "v_group",
+        "prompt": "Compute the group velocity v_g = d\u03c9/dk (differentiate \u03c9(k)=ak\u00b2 with respect to k).",
+        "expr": "2*a*k",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  }
+]

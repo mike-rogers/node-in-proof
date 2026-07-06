@@ -52,5 +52,113 @@
     "nodeId": "complex-numbers",
     "description": "The modulus of $a+bi$ is computed as $a+b$ (summing the components) instead of $\\sqrt{a^2+b^2}$.",
     "correction": "The modulus is the distance from the origin in the complex plane, found via the Pythagorean theorem: $|a+bi| = \\sqrt{a^2+b^2}$."
+  },
+  {
+    "id": "stddev-variance-confusion",
+    "nodeId": "probability-stddev",
+    "description": "Variance and standard deviation are treated as the same quantity, interchangeably.",
+    "correction": "Standard deviation is the square root of variance: $\\sigma = \\sqrt{\\text{Var}}$. If variance is 16, the standard deviation is 4, not 16."
+  },
+  {
+    "id": "stddev-forgot-squaring-misconception",
+    "nodeId": "probability-stddev",
+    "description": "Variance is computed as the average deviation from the mean, $\\langle x - \\langle x\\rangle\\rangle$, without squaring.",
+    "correction": "The average (unsquared) deviation from the mean is always exactly zero by definition of the mean. Variance must average the *squared* deviation: $\\langle (x-\\langle x\\rangle)^2\\rangle$."
+  },
+  {
+    "id": "stddev-spread-vs-mean-uncertainty-confusion",
+    "nodeId": "probability-stddev",
+    "description": "Standard deviation is interpreted as the uncertainty in the mean itself, rather than the spread of individual values.",
+    "correction": "Standard deviation $\\sigma$ describes how spread out individual values are. The uncertainty in an estimated mean (the standard error) is a related but different quantity, $\\sigma/\\sqrt{N}$."
+  },
+  {
+    "id": "fourier-single-term-misconception",
+    "nodeId": "fourier-analysis",
+    "description": "A periodic function is believed to be exactly a single sine or cosine term at its fundamental frequency.",
+    "correction": "A general periodic function is a sum (generally infinite) of sinusoids at the fundamental frequency and all its integer multiples, not just one term."
+  },
+  {
+    "id": "fourier-omega-f-confusion",
+    "nodeId": "fourier-analysis",
+    "description": "Angular frequency ω and ordinary frequency f are treated as the same number, dropping the factor of 2π.",
+    "correction": "Angular frequency is $\\omega = 2\\pi f$. A signal at $f=5$ Hz has $\\omega = 10\\pi$ rad/s, not 5 rad/s."
+  },
+  {
+    "id": "fourier-euler-formula-misconception",
+    "nodeId": "fourier-analysis",
+    "description": "Euler's formula is misremembered as $\\cos\\theta = e^{i\\theta}$ directly, rather than the average of two counter-rotating exponentials.",
+    "correction": "Euler's formula gives $\\cos\\theta = \\tfrac{1}{2}(e^{i\\theta}+e^{-i\\theta})$; $e^{i\\theta}$ alone is $\\cos\\theta + i\\sin\\theta$, a complex number, not a real cosine."
+  },
+  {
+    "id": "fourier-uncertainty-premature-physical-interpretation",
+    "nodeId": "fourier-uncertainty",
+    "description": "Δx·Δk ≥ 1/2 is treated as an inherently quantum-mechanical or physical statement at this stage of the tree.",
+    "correction": "At this node, Δx·Δk ≥ 1/2 is a pure fact about any function and its Fourier transform. It only becomes a physical statement once the de Broglie relation and the Born rule (both later postulates) attach physical meaning to the symbols."
+  },
+  {
+    "id": "fourier-uncertainty-inverse-relationship-confusion",
+    "nodeId": "fourier-uncertainty",
+    "description": "Making Δx smaller is believed to make Δk smaller too, rather than larger.",
+    "correction": "Δx and Δk trade off against each other: localizing a function more tightly in x (smaller Δx) necessarily spreads out its Fourier transform (larger Δk), and vice versa."
+  },
+  {
+    "id": "fourier-uncertainty-bound-violable-misconception",
+    "nodeId": "fourier-uncertainty",
+    "description": "The bound Δx·Δk ≥ 1/2 is believed to be beatable by choosing a sufficiently clever function shape.",
+    "correction": "1/2 is a hard lower bound for every function; the Gaussian is the unique shape (up to scaling) that exactly achieves equality, and no shape can do better."
+  },
+  {
+    "id": "harmonic-oscillator-amplitude-period-misconception",
+    "nodeId": "harmonic-oscillator",
+    "description": "The period or frequency of an ideal simple harmonic oscillator is believed to depend on its amplitude.",
+    "correction": "For ideal SHM, the period $T=2\\pi/\\omega$ depends only on $\\omega=\\sqrt{k/m}$, not on the amplitude. A wider swing and a narrower swing take the same time."
+  },
+  {
+    "id": "harmonic-oscillator-mass-independent-misconception",
+    "nodeId": "harmonic-oscillator",
+    "description": "The period of a mass-spring oscillator is believed to depend only on the spring constant k, not on the mass.",
+    "correction": "The period is $T=2\\pi\\sqrt{m/k}$: quadrupling the mass (k fixed) doubles the period, since $\\omega=\\sqrt{k/m}$ depends on mass too."
+  },
+  {
+    "id": "harmonic-oscillator-restoring-force-constant-misconception",
+    "nodeId": "harmonic-oscillator",
+    "description": "The restoring force in simple harmonic motion is believed to be constant, rather than proportional to displacement.",
+    "correction": "Hooke's law gives $F=-kx$: the restoring force grows in proportion to how far the mass is displaced, not a fixed constant magnitude."
+  },
+  {
+    "id": "superposition-nonlinear-misconception",
+    "nodeId": "superposition",
+    "description": "The superposition principle is believed to apply to any equation, including nonlinear ones.",
+    "correction": "Superposition only holds for linear equations. For a nonlinear equation (e.g. one involving $x^2$), a sum of two solutions is generally not itself a solution."
+  },
+  {
+    "id": "superposition-different-parameter-misconception",
+    "nodeId": "superposition",
+    "description": "Solutions of two different equations (e.g. oscillators with different ω) are believed to combine into a solution of either equation.",
+    "correction": "Superposition combines solutions of the *same* linear equation. A cos(ω1 t) and a cos(ω2 t) with ω1 ≠ ω2 solve different oscillator equations, so their sum doesn't solve either one."
+  },
+  {
+    "id": "superposition-any-solutions-misconception",
+    "nodeId": "superposition",
+    "description": "Any two solutions of any equation are believed to combine additively into a new solution, regardless of linearity.",
+    "correction": "Additivity of solutions is a special property of linear equations, not a general fact about equations — it must be checked (or derived), not assumed."
+  },
+  {
+    "id": "wave-packet-phase-group-velocity-confusion",
+    "nodeId": "wave-packets",
+    "description": "Phase velocity and group velocity are believed to always be equal.",
+    "correction": "Phase velocity $v_p=\\omega/k$ and group velocity $v_g=d\\omega/dk$ agree only when $\\omega$ is proportional to $k$ (non-dispersive); for a curved dispersion relation they generally differ."
+  },
+  {
+    "id": "wave-packet-single-frequency-misconception",
+    "nodeId": "wave-packets",
+    "description": "A wave packet is believed to be built from a single exact frequency rather than a superposition of many.",
+    "correction": "A localized wave packet requires superposing a spread of frequencies/wavenumbers; a single exact frequency gives a wave spread over all space, not a localized packet."
+  },
+  {
+    "id": "wave-packet-group-velocity-formula-error",
+    "nodeId": "wave-packets",
+    "description": "Group velocity is computed as ω/k, the formula for phase velocity, instead of dω/dk.",
+    "correction": "Group velocity is the derivative $v_g=d\\omega/dk$, the slope of the dispersion relation — not the ratio ω/k, which is phase velocity."
   }
 ]

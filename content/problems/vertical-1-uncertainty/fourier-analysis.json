@@ -1,0 +1,171 @@
+[
+  {
+    "id": "fourier-t1-decomposition",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "fourier-analysis",
+    "exercises": {
+      "fourier-analysis": 1
+    },
+    "params": {},
+    "statement": "Which of these best describes what Fourier analysis says about a well-behaved periodic function?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct description.",
+        "expr": "cos(omega*t) + cos(2*omega*t)",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{It can be written as a sum of sinusoids at multiples of a base frequency}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{It is always exactly a single sine wave at its fundamental frequency}",
+        "correct": false,
+        "misconceptionId": "fourier-single-term-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "fourier-t1-omega-f",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "fourier-analysis",
+    "exercises": {
+      "fourier-analysis": 1
+    },
+    "params": {},
+    "statement": "A signal has ordinary frequency $f = 5$ Hz. What is its angular frequency $\\omega$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct angular frequency.",
+        "expr": "10*pi",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "10\\pi \\text{ rad/s}",
+        "correct": true
+      },
+      {
+        "latex": "5 \\text{ rad/s}",
+        "correct": false,
+        "misconceptionId": "fourier-omega-f-confusion"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "fourier-t1-euler-formula",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "fourier-analysis",
+    "exercises": {
+      "fourier-analysis": 1
+    },
+    "params": {},
+    "statement": "Which is the correct Euler's-formula expression for $\\cos\\theta$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct expression.",
+        "expr": "(exp(I*theta) + exp(-I*theta))/2",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\tfrac{1}{2}(e^{i\\theta}+e^{-i\\theta})",
+        "correct": true
+      },
+      {
+        "latex": "e^{i\\theta}",
+        "correct": false,
+        "misconceptionId": "fourier-euler-formula-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "fourier-t2-euler-form",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "fourier-analysis",
+    "exercises": {
+      "fourier-analysis": 1
+    },
+    "params": {
+      "A": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "omega": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "statement": "Write $A\\cos(\\omega t)$ in complex-exponential form, given $A={{A}}$, $\\omega={{omega}}$.",
+    "solution": [
+      {
+        "id": "euler_form",
+        "prompt": "Use Euler's formula to write A cos(\u03c9t) as a sum of two complex exponentials.",
+        "expr": "(A/2)*(exp(I*omega*t) + exp(-I*omega*t))",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "fourier-t2-amplitude-phase-form",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "fourier-analysis",
+    "exercises": {
+      "fourier-analysis": 1
+    },
+    "params": {
+      "a": {
+        "min": 1,
+        "max": 9
+      },
+      "b": {
+        "min": 1,
+        "max": 9
+      }
+    },
+    "statement": "Write $a\\cos(\\omega t) + b\\sin(\\omega t)$ in amplitude-phase form $R\\cos(\\omega t - \\delta)$, given $a={{a}}$, $b={{b}}$.",
+    "solution": [
+      {
+        "id": "amplitude",
+        "prompt": "Compute the amplitude R = \u221a(a\u00b2+b\u00b2).",
+        "expr": "sqrt(a**2+b**2)",
+        "grade": "numeric",
+        "tolerance": 1e-09
+      },
+      {
+        "id": "phase",
+        "prompt": "Compute the phase \u03b4 = atan2(b, a).",
+        "expr": "atan2(b, a)",
+        "grade": "numeric",
+        "tolerance": 1e-09
+      }
+    ],
+    "verified": true
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "fourier-uncertainty-t1-pure-math",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "fourier-uncertainty",
+    "exercises": {
+      "fourier-uncertainty": 1
+    },
+    "params": {},
+    "statement": "At this stage of the tree, what is $\\Delta x \\cdot \\Delta k \\geq 1/2$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct description.",
+        "expr": "1",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{A purely mathematical fact about any function and its Fourier transform}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{A physical law specific to quantum particles}",
+        "correct": false,
+        "misconceptionId": "fourier-uncertainty-premature-physical-interpretation"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "fourier-uncertainty-t1-tradeoff",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "fourier-uncertainty",
+    "exercises": {
+      "fourier-uncertainty": 1
+    },
+    "params": {},
+    "statement": "If you make a wave packet's $\\Delta x$ smaller (more localized in $x$), what happens to its $\\Delta k$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct consequence.",
+        "expr": "1",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\Delta k \\text{ must get larger}",
+        "correct": true
+      },
+      {
+        "latex": "\\Delta k \\text{ also gets smaller}",
+        "correct": false,
+        "misconceptionId": "fourier-uncertainty-inverse-relationship-confusion"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "fourier-uncertainty-t1-hard-bound",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "fourier-uncertainty",
+    "exercises": {
+      "fourier-uncertainty": 1
+    },
+    "params": {},
+    "statement": "Can $\\Delta x \\cdot \\Delta k$ be made smaller than $1/2$ by choosing a cleverer function shape?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "1",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{No --- 1/2 is a hard lower bound; the Gaussian exactly achieves it and nothing beats it}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{Yes, with a sufficiently exotic function shape}",
+        "correct": false,
+        "misconceptionId": "fourier-uncertainty-bound-violable-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "fourier-uncertainty-t2-gaussian-bound",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "fourier-uncertainty",
+    "exercises": {
+      "fourier-uncertainty": 1
+    },
+    "params": {
+      "sigma": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "statement": "A Gaussian packet $f(x) = \\exp(-x^2/(2\\sigma^2))$ has spread $\\sigma={{sigma}}$. Compute \u0394x, \u0394k, and their product.",
+    "solution": [
+      {
+        "id": "delta_x",
+        "prompt": "The standard deviation of the normalized |f|^2 is \u0394x = \u03c3. Write \u0394x.",
+        "expr": "sigma",
+        "grade": "symbolic"
+      },
+      {
+        "id": "delta_k",
+        "prompt": "The Fourier transform of this Gaussian is itself Gaussian with spread \u0394k = 1/(2\u03c3). Write \u0394k.",
+        "expr": "1/(2*sigma)",
+        "grade": "symbolic"
+      },
+      {
+        "id": "product",
+        "prompt": "Compute the product \u0394x\u00b7\u0394k.",
+        "expr": "delta_x*delta_k",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "fourier-uncertainty-t2-above-bound",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "fourier-uncertainty",
+    "exercises": {
+      "fourier-uncertainty": 1
+    },
+    "params": {
+      "deltax": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "r": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "statement": "A wave packet has $\\Delta x = {{deltax}}$. Its Fourier partner spread is measured to be $r$ times the minimum allowed value for that \u0394x, with $r={{r}}$ (r=1 exactly saturates the bound, as for a Gaussian; r>1 for other shapes). Compute \u0394k and the uncertainty product.",
+    "solution": [
+      {
+        "id": "delta_k",
+        "prompt": "Write \u0394k = r / (2\u00b7\u0394x).",
+        "expr": "r/(2*deltax)",
+        "grade": "symbolic"
+      },
+      {
+        "id": "product",
+        "prompt": "Compute \u0394x\u00b7\u0394k and confirm it equals r/2.",
+        "expr": "deltax*delta_k",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  }
+]

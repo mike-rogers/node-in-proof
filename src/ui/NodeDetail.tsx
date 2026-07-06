@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { nodes, problems } from "../model/content";
+import { previewStatement } from "../model/problemPreview";
 import { Prose } from "./Prose";
 
 interface NodeDetailProps {
@@ -113,7 +114,7 @@ export function NodeDetail({ nodeId }: NodeDetailProps) {
                 <h3>Tier {tier}</h3>
                 {tierProblems.map((p) => (
                   <article key={p.id}>
-                    <Prose text={p.statement} />
+                    <Prose text={previewStatement(p.statement, p.params)} />
                     {p.kind === "concept-mcq" && p.choices && (
                       <ul>
                         {p.choices.map((c) => (

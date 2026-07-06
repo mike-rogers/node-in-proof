@@ -15,44 +15,60 @@ ARCHITECTURE.md before touching the data model, grading, or tracing code.
 
 ## Current state
 
-**M0 + M1a landed.** The command contract below is real, and the app shell
-now has real Map/node-detail UI (against M0's 3-node demo content — vertical-1
-physics content is M1b, not yet started). Concretely:
+**M0 + M1a + M1b-stage-1 landed.** The command contract below is real, the
+app shell has real Map/node-detail UI, and vertical-1 (ARCHITECTURE.md
+§10.1) has its classical/math trunk authored — the quantum core (evidence,
+postulates, dead ends, capstone) is a separate not-yet-started stage.
+Concretely:
 
 - `/content/schema/*.schema.json` (draft 2020-12) for all six content types
   (node, edge, person, codex, misconception, problem).
-- Demo content: 3 fully invariant-5-compliant `math` nodes (`algebra`,
-  `calculus`, `complex-numbers`, cluster `foundations-math`), 2 `requires`
-  edges, 9 misconceptions, 15 problems (9 T1 concept-mcq + 6 T2 faded-worked),
-  all `verified: true`. No people/codex content yet — drama layer is M4.
+- Content: 9 nodes total — M0's 3 foundational math nodes (`algebra`,
+  `calculus`, `complex-numbers`, cluster `foundations-math`) plus M1b-stage-1's
+  6-node vertical-1 trunk (cluster `vertical-1-uncertainty`): `probability-stddev`,
+  `fourier-analysis`, `fourier-uncertainty` (all `math`), `harmonic-oscillator`,
+  `superposition`, `wave-packets` (all `concept`). 12 `requires` edges (all of
+  them — no `supports`/`forces` edges exist yet, since those need
+  evidence/postulate nodes from the next stage), 27 misconceptions, 45
+  problems (27 T1 concept-mcq + 18 T2 faded-worked), all `verified: true`, all
+  fully invariant-5 compliant. No people/codex content yet — drama layer is M4.
+  `fourier-uncertainty` is deliberately framed as pure Fourier-analysis math
+  (no physical/quantum interpretation) — see its body and the M1b-stage-1
+  plan's "one real judgment call" note; this is the load-bearing design
+  decision in this batch and is worth a human read.
 - `scripts/validate.py`: schema validation, referential integrity, `requires`
   acyclicity, `exercises` weight sums, per-node invariant-5 minimums, MCQ
   misconception coverage. Green.
 - `scripts/verify_problems.py`: SymPy-executes every faded-worked solution
   path across 50 sampled param draws per template, stamps `verified: true` in
-  place. Green (15/15 verified).
+  place. Green (45/45 verified). No changes needed to the script itself —
+  `sympify`'s default namespace already resolves `t`/`k`/`omega`/`phi`/`pi`/
+  `sin`/`cos`/`exp`/`atan2`/`sqrt` as free symbols/functions.
 - App shell (Vite + TS strict + React): `src/model/content.ts` loads
   `/content/**` via `import.meta.glob` and ajv-validates in dev mode;
   `src/model/graph.ts` has `buildGraph`/`isAcyclic`/`topologicalSort`/`load`/
   `effectiveType`; `src/model/layout.ts` wraps `elkjs` (layered, top-down) for
-  node positions. `src/ui/Map.tsx` + `DagCanvas.tsx` render the DAG (color by
-  `effectiveType`, `requires` always on, `supports`/`forces` overlays behind
-  checkboxes, postulate `load()` badges); `src/ui/NodeDetail.tsx` has Learn/
-  Checkpoints/Resources/Codex(empty)/Problems(read-only) tabs; `src/ui/App.tsx`
-  is a minimal hash router (`#/`, `#/node/<id>`); `src/ui/Prose.tsx` renders
-  body/statement text via `marked` + `marked-katex-extension`
-  (`nonStandard: true` — see the comment in Prose.tsx for why: the library's
-  default delimiter rule breaks on math immediately followed by `;` or other
-  non-whitespace punctuation, which cost a real rendering bug during M1a);
-  `src/store/uiStore.ts` is Zustand's first real use (`basis`, persisted to
-  `localStorage` per ARCHITECTURE.md §6.1). `npm run build` is zero-TS-error
-  clean (large-chunk warning from elkjs+KaTeX, not yet code-split — fine at
-  this scale, revisit if it grows).
+  node positions; `src/model/problemPreview.ts` deterministically substitutes
+  `{{param}}` placeholders in problem statements with a representative value
+  (first `set` entry, or the min/max midpoint) for display — fixes a real bug
+  found via manual verification where `{{sigma}}`-style placeholders rendered
+  as literal unrendered text in the read-only Problems preview (present since
+  M0, only caught now). `src/ui/Map.tsx` + `DagCanvas.tsx` render the DAG
+  (color by `effectiveType`, `requires` always on, `supports`/`forces`
+  overlays behind checkboxes, postulate `load()` badges); `src/ui/NodeDetail.tsx`
+  has Learn/Checkpoints/Resources/Codex(empty)/Problems(read-only) tabs;
+  `src/ui/App.tsx` is a minimal hash router (`#/`, `#/node/<id>`);
+  `src/ui/Prose.tsx` renders body/statement text via `marked` +
+  `marked-katex-extension` (`nonStandard: true` — see the comment in
+  Prose.tsx for why); `src/store/uiStore.ts` is Zustand's first real use
+  (`basis`, persisted to `localStorage` per ARCHITECTURE.md §6.1).
+  `npm run build` is zero-TS-error clean (large-chunk warning from
+  elkjs+KaTeX, not yet code-split — fine at this scale, revisit if it grows).
 - vitest: `tests/model/graph.test.ts` (acyclicity + `load` + `effectiveType`,
   real content and synthetic graphs), `tests/model/content.test.ts`,
-  `tests/model/layout.test.ts`. Green (11 tests). Component rendering
-  (DagCanvas/NodeDetail/basis toggle) is verified manually via a headless
-  Playwright pass, not vitest — see M1a plan's test-scope note.
+  `tests/model/layout.test.ts`, `tests/model/problemPreview.test.ts`. Green
+  (15 tests). Component rendering (DagCanvas/NodeDetail/basis toggle) is
+  verified manually via a headless Playwright pass, not vitest.
 
 Deferred to later milestones (not yet built, don't assume they exist):
 fog-of-war/unlock gating, bronze/silver standing rings, `frontier()`
@@ -60,10 +76,13 @@ fog-of-war/unlock gating, bronze/silver standing rings, `frontier()`
 drama pins/real codex content (M4), grading/ECF/`LatexInput`/`ProblemPlayer`
 interactivity (M2). The "light conceptual checks" invariant-5 interpretation
 for evidence/postulate/deadend nodes (`checkpoints.length >= 2`), the
-`load()`/`effectiveType()` implementations, and the `supports`/`forces`
-overlay rendering are all untested against real content — M1b's vertical-1
-content (which has postulates, evidence, dead ends, and a basis-toggle
-showcase node) is the first real exercise of these paths; confirm then.
+`supports`/`forces` overlay rendering, and postulate `load()` badges are all
+still untested against real content — the next M1b stage (quantum evidence
+and postulates: `youngs-double-slit`, `photoelectric-effect`,
+`planck-einstein-relation`, `de-broglie`, `davisson-germer`, `born-rule`,
+`scattering-counts`, `observables-only`) is the first real exercise of these
+paths, and is where nearly every edge is a physics judgment call requiring
+careful review — confirm then.
 
 `npm audit` currently flags a moderate-severity `esbuild`/dev-server
 advisory via the `vite@5`/`vitest@2` toolchain (dev-server-only, not a

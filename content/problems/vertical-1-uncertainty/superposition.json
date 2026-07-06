@@ -1,0 +1,234 @@
+[
+  {
+    "id": "superposition-t1-nonlinear",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "superposition",
+    "exercises": {
+      "superposition": 1
+    },
+    "params": {},
+    "statement": "Does the superposition principle apply to a nonlinear equation, such as one involving $x^2$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{No --- a sum of two solutions of a nonlinear equation is generally not itself a solution}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{Yes, superposition holds for any equation}",
+        "correct": false,
+        "misconceptionId": "superposition-nonlinear-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "superposition-t1-different-omega",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "superposition",
+    "exercises": {
+      "superposition": 1
+    },
+    "params": {},
+    "statement": "$x_1(t)=\\cos(\\omega_1 t)$ solves $\\ddot x = -\\omega_1^2 x$ and $x_2(t)=\\cos(\\omega_2 t)$ solves $\\ddot x = -\\omega_2^2 x$, with $\\omega_1 \\neq \\omega_2$. Does $x_1+x_2$ solve either equation?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{No --- they solve different equations, so their sum solves neither}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{Yes, the sum solves both equations}",
+        "correct": false,
+        "misconceptionId": "superposition-different-parameter-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "superposition-t1-linearity-required",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "superposition",
+    "exercises": {
+      "superposition": 1
+    },
+    "params": {},
+    "statement": "Is additivity of solutions (superposition) a general fact true of any equation, or a special property?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{A special property of linear equations --- it must hold by virtue of linearity, not assumed}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{A general fact true of any two solutions of any equation}",
+        "correct": false,
+        "misconceptionId": "superposition-any-solutions-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "superposition-t2-shm-combination",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "superposition",
+    "exercises": {
+      "superposition": 1
+    },
+    "params": {
+      "A1": {
+        "set": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "A2": {
+        "set": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "c1": {
+        "set": [
+          1,
+          2,
+          3
+        ]
+      },
+      "c2": {
+        "set": [
+          1,
+          2,
+          3
+        ]
+      },
+      "omega": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "statement": "$x_1(t)=A_1\\cos(\\omega t)$ and $x_2(t)=A_2\\sin(\\omega t)$ both solve $\\ddot x = -\\omega^2 x$, given $A_1={{A1}}$, $A_2={{A2}}$, $\\omega={{omega}}$. Verify that $x(t) = c_1 x_1(t) + c_2 x_2(t)$ also solves the equation, given $c_1={{c1}}$, $c_2={{c2}}$.",
+    "solution": [
+      {
+        "id": "combined",
+        "prompt": "Write the combined solution x(t) = c1 x1(t) + c2 x2(t) explicitly.",
+        "expr": "c1*A1*cos(omega*t) + c2*A2*sin(omega*t)",
+        "grade": "symbolic"
+      },
+      {
+        "id": "second_derivative",
+        "prompt": "Differentiate x(t) twice to get its acceleration.",
+        "expr": "-omega**2*(c1*A1*cos(omega*t) + c2*A2*sin(omega*t))",
+        "grade": "symbolic"
+      },
+      {
+        "id": "confirms_shm",
+        "prompt": "Write acceleration as -\u03c9\u00b2 times the combined position, confirming superposition preserves the equation.",
+        "expr": "-omega**2*combined",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "superposition-t2-exponential-decay",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "superposition",
+    "exercises": {
+      "superposition": 1
+    },
+    "params": {
+      "k": {
+        "min": -5,
+        "max": 5
+      },
+      "C1": {
+        "set": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C2": {
+        "set": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "a": {
+        "set": [
+          1,
+          2,
+          3
+        ]
+      },
+      "b": {
+        "set": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "statement": "$y_1(t)=C_1 e^{kt}$ and $y_2(t)=C_2 e^{kt}$ both solve $\\dot y = ky$, given $C_1={{C1}}$, $C_2={{C2}}$, $k={{k}}$. Verify that $y(t) = a\\,y_1(t) + b\\,y_2(t)$ also solves the equation, given $a={{a}}$, $b={{b}}$.",
+    "solution": [
+      {
+        "id": "combined",
+        "prompt": "Write y(t) = a\u00b7y1(t) + b\u00b7y2(t) explicitly.",
+        "expr": "(a*C1 + b*C2)*exp(k*t)",
+        "grade": "symbolic"
+      },
+      {
+        "id": "derivative",
+        "prompt": "Differentiate y(t) with respect to t.",
+        "expr": "k*(a*C1+b*C2)*exp(k*t)",
+        "grade": "symbolic"
+      },
+      {
+        "id": "matches_ky",
+        "prompt": "Confirm dy/dt = k\u00b7y(t) by writing k times the combined y(t).",
+        "expr": "k*combined",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  }
+]

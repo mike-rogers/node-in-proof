@@ -1,0 +1,205 @@
+[
+  {
+    "id": "harmonic-oscillator-t1-amplitude-period",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "harmonic-oscillator",
+    "exercises": {
+      "harmonic-oscillator": 1
+    },
+    "params": {},
+    "statement": "If you double the amplitude of an ideal simple harmonic oscillator (same spring, same mass), what happens to its period?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct consequence.",
+        "expr": "1",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{The period stays exactly the same}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{The period doubles too}",
+        "correct": false,
+        "misconceptionId": "harmonic-oscillator-amplitude-period-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "harmonic-oscillator-t1-mass-period",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "harmonic-oscillator",
+    "exercises": {
+      "harmonic-oscillator": 1
+    },
+    "params": {},
+    "statement": "For $\\omega = \\sqrt{k/m}$, if you quadruple the mass $m$ (k fixed), what happens to the period $T = 2\\pi/\\omega$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct consequence.",
+        "expr": "1",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{The period doubles, since } T \\propto \\sqrt{m}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{The period is unchanged --- only the spring constant k matters}",
+        "correct": false,
+        "misconceptionId": "harmonic-oscillator-mass-independent-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "harmonic-oscillator-t1-restoring-force",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "harmonic-oscillator",
+    "exercises": {
+      "harmonic-oscillator": 1
+    },
+    "params": {},
+    "statement": "What is the restoring force in simple harmonic motion, as a function of displacement $x$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct force law.",
+        "expr": "-k*x",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "F = -kx",
+        "correct": true
+      },
+      {
+        "latex": "F = -k \\text{ (a constant, independent of x)}",
+        "correct": false,
+        "misconceptionId": "harmonic-oscillator-restoring-force-constant-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "harmonic-oscillator-t2-velocity-acceleration",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "harmonic-oscillator",
+    "exercises": {
+      "harmonic-oscillator": 1
+    },
+    "params": {
+      "A": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "omega": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "phi": {
+        "min": -3,
+        "max": 3
+      }
+    },
+    "statement": "A simple harmonic oscillator has position $x(t) = A\\cos(\\omega t + \\phi)$, given $A={{A}}$, $\\omega={{omega}}$, $\\phi={{phi}}$. Compute its velocity, acceleration, and confirm $a = -\\omega^2 x$.",
+    "solution": [
+      {
+        "id": "velocity",
+        "prompt": "Differentiate x(t) to get velocity v(t).",
+        "expr": "-A*omega*sin(omega*t + phi)",
+        "grade": "symbolic"
+      },
+      {
+        "id": "acceleration",
+        "prompt": "Differentiate v(t) to get acceleration a(t).",
+        "expr": "-A*omega**2*cos(omega*t + phi)",
+        "grade": "symbolic"
+      },
+      {
+        "id": "shm_check",
+        "prompt": "Write acceleration as -\u03c9\u00b2 times the position x(t), confirming a(t) = -\u03c9\u00b2x(t).",
+        "expr": "-omega**2 * (A*cos(omega*t + phi))",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "harmonic-oscillator-t2-period",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "harmonic-oscillator",
+    "exercises": {
+      "harmonic-oscillator": 1
+    },
+    "params": {
+      "k": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "m": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    "statement": "A mass $m={{m}}$ on a spring with constant $k={{k}}$ oscillates with $\\omega=\\sqrt{k/m}$. Compute \u03c9 and the period $T=2\\pi/\\omega$.",
+    "solution": [
+      {
+        "id": "omega",
+        "prompt": "Compute \u03c9 = \u221a(k/m).",
+        "expr": "sqrt(k/m)",
+        "grade": "numeric",
+        "tolerance": 1e-09
+      },
+      {
+        "id": "period",
+        "prompt": "Compute the period T = 2\u03c0/\u03c9.",
+        "expr": "2*pi/omega",
+        "grade": "numeric",
+        "tolerance": 1e-09
+      }
+    ],
+    "verified": true
+  }
+]

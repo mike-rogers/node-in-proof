@@ -12,5 +12,75 @@
     "kind": "requires",
     "tierRequired": 1,
     "note": "Complex multiplication and conjugation are binomial algebra with the substitution i^2 = -1; T1 algebra fluency is assumed."
+  },
+  {
+    "from": "algebra",
+    "to": "probability-stddev",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Mean/variance formulas are algebraic manipulation of sums."
+  },
+  {
+    "from": "calculus",
+    "to": "probability-stddev",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Continuous distributions (needed once this attaches to |psi|^2 later) require integration, not just discrete sums."
+  },
+  {
+    "from": "calculus",
+    "to": "fourier-analysis",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Fourier coefficients are computed via integrals over one period."
+  },
+  {
+    "from": "complex-numbers",
+    "to": "fourier-analysis",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "The complex-exponential form of a Fourier series relies on Euler's formula."
+  },
+  {
+    "from": "calculus",
+    "to": "harmonic-oscillator",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Deriving and solving x'' = -omega^2 x requires differentiation."
+  },
+  {
+    "from": "harmonic-oscillator",
+    "to": "superposition",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "The harmonic oscillator's linear equation is the cleanest first example of superposition."
+  },
+  {
+    "from": "superposition",
+    "to": "wave-packets",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "A wave packet is a superposition of many sinusoidal solutions across a spread of wavenumbers."
+  },
+  {
+    "from": "fourier-analysis",
+    "to": "wave-packets",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Constructing a wave packet from many frequencies is Fourier synthesis."
+  },
+  {
+    "from": "fourier-analysis",
+    "to": "fourier-uncertainty",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "The bound is a statement about a function and its Fourier transform."
+  },
+  {
+    "from": "probability-stddev",
+    "to": "fourier-uncertainty",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Delta-x and Delta-k are defined as standard deviations of the normalized |f|^2 and |f-hat|^2."
   }
 ]
