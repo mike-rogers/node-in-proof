@@ -39,7 +39,7 @@
     "id": "complex-i-squared-positive",
     "nodeId": "complex-numbers",
     "description": "$i^2$ is believed to equal $1$ rather than $-1$.",
-    "correction": "$i$ is defined by $i^2 = -1$; this substitution is what makes complex multiplication produce a real term from $i \\cdot i$."
+    "correction": "$i$ is defined by $i^2 = -1$. This substitution is what makes complex multiplication produce a real term from $i \\cdot i$."
   },
   {
     "id": "complex-conjugate-sign-error",

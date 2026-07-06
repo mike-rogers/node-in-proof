@@ -15,8 +15,9 @@ ARCHITECTURE.md before touching the data model, grading, or tracing code.
 
 ## Current state
 
-**M0 landed.** The command contract below is real: `npm install/dev/build/test`
-and both Python scripts work against real content. Concretely:
+**M0 + M1a landed.** The command contract below is real, and the app shell
+now has real Map/node-detail UI (against M0's 3-node demo content — vertical-1
+physics content is M1b, not yet started). Concretely:
 
 - `/content/schema/*.schema.json` (draft 2020-12) for all six content types
   (node, edge, person, codex, misconception, problem).
@@ -32,19 +33,37 @@ and both Python scripts work against real content. Concretely:
   place. Green (15/15 verified).
 - App shell (Vite + TS strict + React): `src/model/content.ts` loads
   `/content/**` via `import.meta.glob` and ajv-validates in dev mode;
-  `src/model/graph.ts` has `buildGraph`/acyclicity/topo-sort (reused by the
-  vitest suite); `src/ui/App.tsx` renders the 3 nodes and their `requires`
-  edges as plain DOM. `npm run build` is zero-TS-error clean.
-- vitest: `tests/model/graph.test.ts`, `tests/model/content.test.ts`. Green.
+  `src/model/graph.ts` has `buildGraph`/`isAcyclic`/`topologicalSort`/`load`/
+  `effectiveType`; `src/model/layout.ts` wraps `elkjs` (layered, top-down) for
+  node positions. `src/ui/Map.tsx` + `DagCanvas.tsx` render the DAG (color by
+  `effectiveType`, `requires` always on, `supports`/`forces` overlays behind
+  checkboxes, postulate `load()` badges); `src/ui/NodeDetail.tsx` has Learn/
+  Checkpoints/Resources/Codex(empty)/Problems(read-only) tabs; `src/ui/App.tsx`
+  is a minimal hash router (`#/`, `#/node/<id>`); `src/ui/Prose.tsx` renders
+  body/statement text via `marked` + `marked-katex-extension`
+  (`nonStandard: true` — see the comment in Prose.tsx for why: the library's
+  default delimiter rule breaks on math immediately followed by `;` or other
+  non-whitespace punctuation, which cost a real rendering bug during M1a);
+  `src/store/uiStore.ts` is Zustand's first real use (`basis`, persisted to
+  `localStorage` per ARCHITECTURE.md §6.1). `npm run build` is zero-TS-error
+  clean (large-chunk warning from elkjs+KaTeX, not yet code-split — fine at
+  this scale, revisit if it grows).
+- vitest: `tests/model/graph.test.ts` (acyclicity + `load` + `effectiveType`,
+  real content and synthetic graphs), `tests/model/content.test.ts`,
+  `tests/model/layout.test.ts`. Green (11 tests). Component rendering
+  (DagCanvas/NodeDetail/basis toggle) is verified manually via a headless
+  Playwright pass, not vitest — see M1a plan's test-scope note.
 
 Deferred to later milestones (not yet built, don't assume they exist):
-elkjs/SVG `DagCanvas` and basis toggle (M1), KaTeX/markdown body rendering
-(M1), Zustand store usage (wired as a dependency but unused — no interactive
-state yet), Dexie/`UserState`/export-import (M3), grading/ECF/tracing (M2/M3),
-drama layer UI (M4). The "light conceptual checks" invariant-5 interpretation
-for evidence/postulate/deadend nodes (`checkpoints.length >= 2`) is untested
-against real content — vertical-1 (M1) will be the first node set to exercise
-it; confirm the interpretation then.
+fog-of-war/unlock gating, bronze/silver standing rings, `frontier()`
+(all need Dexie/`UserState`, M3), time-scrub slider (explicitly stretch),
+drama pins/real codex content (M4), grading/ECF/`LatexInput`/`ProblemPlayer`
+interactivity (M2). The "light conceptual checks" invariant-5 interpretation
+for evidence/postulate/deadend nodes (`checkpoints.length >= 2`), the
+`load()`/`effectiveType()` implementations, and the `supports`/`forces`
+overlay rendering are all untested against real content — M1b's vertical-1
+content (which has postulates, evidence, dead ends, and a basis-toggle
+showcase node) is the first real exercise of these paths; confirm then.
 
 `npm audit` currently flags a moderate-severity `esbuild`/dev-server
 advisory via the `vite@5`/`vitest@2` toolchain (dev-server-only, not a

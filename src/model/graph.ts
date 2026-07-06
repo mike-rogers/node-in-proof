@@ -1,9 +1,10 @@
-import type { Edge, TreeNode } from "./types";
+import type { Basis, Edge, NodeType, TreeNode } from "./types";
 
 // Graph algorithms over the `requires` subgraph only -- per ARCHITECTURE.md §2.2,
 // `supports`/`forces` are annotations and never participate in acyclicity,
-// tier gating, or topological layout. load()/frontier() are deferred to
-// M1/M3 -- they need user state, which doesn't exist yet.
+// tier gating, or topological layout. frontier() is deferred to M3 -- it
+// needs user state, which doesn't exist yet. load() needs only content, so
+// it's implemented here (ARCHITECTURE.md §2.5).
 
 export interface Graph {
   nodes: TreeNode[];
@@ -55,4 +56,33 @@ export function topologicalSort(graph: Graph): string[] | null {
 
 export function isAcyclic(graph: Graph): boolean {
   return topologicalSort(graph) !== null;
+}
+
+/**
+ * Number of distinct descendants of `nodeId` over the `requires` subgraph --
+ * how much of the tree re-locks if this node were revoked. Displayed on
+ * postulates (ARCHITECTURE.md §2.5). Assumes acyclicity (call on a graph
+ * that already passed `isAcyclic`).
+ */
+export function load(graph: Graph, nodeId: string): number {
+  const visited = new Set<string>();
+  const stack = [...(graph.requiresAdjacency.get(nodeId) ?? [])];
+
+  while (stack.length > 0) {
+    const id = stack.pop()!;
+    if (visited.has(id)) continue;
+    visited.add(id);
+    stack.push(...(graph.requiresAdjacency.get(id) ?? []));
+  }
+
+  return visited.size;
+}
+
+/**
+ * Resolves a node's effective type under a basis view: the `basis` override
+ * if the node declares one for that view, else its default `type`
+ * (ARCHITECTURE.md §2.4).
+ */
+export function effectiveType(node: TreeNode, basis: Basis): NodeType {
+  return node.basis?.[basis]?.type ?? node.type;
 }
