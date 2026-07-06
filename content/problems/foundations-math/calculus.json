@@ -1,0 +1,236 @@
+[
+  {
+    "id": "calculus-t1-power-rule-and-constant",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "calculus",
+    "exercises": {
+      "calculus": 1
+    },
+    "params": {},
+    "statement": "What is $\\frac{d}{dx}\\left[x^4 + 7\\right]$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct derivative.",
+        "expr": "4*x**3",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "4x^3",
+        "correct": true
+      },
+      {
+        "latex": "4x^4",
+        "correct": false,
+        "misconceptionId": "calculus-power-rule-drop-exponent"
+      },
+      {
+        "latex": "4x^3 + 7",
+        "correct": false,
+        "misconceptionId": "calculus-constant-derivative-nonzero"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "calculus-t1-product-rule",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "calculus",
+    "exercises": {
+      "calculus": 1
+    },
+    "params": {},
+    "statement": "If $f(x)=x^2$ and $g(x)=x^3$, what is $\\frac{d}{dx}[f(x)g(x)]$ using the product rule?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct derivative.",
+        "expr": "5*x**4",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "2x \\cdot x^3 + x^2 \\cdot 3x^2 = 5x^4",
+        "correct": true
+      },
+      {
+        "latex": "2x \\cdot 3x^2 = 6x^3",
+        "correct": false,
+        "misconceptionId": "calculus-product-rule-as-product-of-derivatives"
+      },
+      {
+        "latex": "x \\cdot x^3 + x^2 \\cdot x^2 = 2x^4",
+        "correct": false,
+        "misconceptionId": "calculus-power-rule-drop-exponent"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "calculus-t1-constant-multiple",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "calculus",
+    "exercises": {
+      "calculus": 1
+    },
+    "params": {},
+    "statement": "What is $\\frac{d}{dx}\\left[5x^3 - 2\\right]$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct derivative.",
+        "expr": "15*x**2",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "15x^2",
+        "correct": true
+      },
+      {
+        "latex": "15x^2 - 2",
+        "correct": false,
+        "misconceptionId": "calculus-constant-derivative-nonzero"
+      },
+      {
+        "latex": "15x^3",
+        "correct": false,
+        "misconceptionId": "calculus-power-rule-drop-exponent"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "calculus-t2-power-rule",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "calculus",
+    "exercises": {
+      "calculus": 1
+    },
+    "params": {
+      "a": {
+        "set": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "b": {
+        "set": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "n": {
+        "set": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "m": {
+        "set": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "statement": "Differentiate $f(x) = a x^n + b x^m$ with respect to x, given $a={{a}}$, $b={{b}}$, $n={{n}}$, $m={{m}}$.",
+    "solution": [
+      {
+        "id": "term1_deriv",
+        "prompt": "Differentiate the first term a*x^n using the power rule.",
+        "expr": "a*n*x**(n-1)",
+        "grade": "symbolic"
+      },
+      {
+        "id": "term2_deriv",
+        "prompt": "Differentiate the second term b*x^m using the power rule.",
+        "expr": "b*m*x**(m-1)",
+        "grade": "symbolic"
+      },
+      {
+        "id": "full_deriv",
+        "prompt": "Add the two derivative terms together to get f'(x).",
+        "expr": "term1_deriv + term2_deriv",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "calculus-t2-product-rule",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "calculus",
+    "exercises": {
+      "calculus": 1
+    },
+    "params": {
+      "a": {
+        "min": -6,
+        "max": 6
+      },
+      "b": {
+        "min": -6,
+        "max": 6
+      },
+      "c": {
+        "min": -6,
+        "max": 6
+      },
+      "d": {
+        "min": -6,
+        "max": 6
+      }
+    },
+    "statement": "Let $u(x) = ax+b$ and $v(x) = cx+d$, given $a={{a}}$, $b={{b}}$, $c={{c}}$, $d={{d}}$. Differentiate $f(x)=u(x)v(x)$ using the product rule.",
+    "solution": [
+      {
+        "id": "u_prime",
+        "prompt": "Differentiate u(x).",
+        "expr": "a",
+        "grade": "symbolic"
+      },
+      {
+        "id": "v_prime",
+        "prompt": "Differentiate v(x).",
+        "expr": "c",
+        "grade": "symbolic"
+      },
+      {
+        "id": "full_deriv",
+        "prompt": "Apply the product rule: f'(x) = u'(x)v(x) + u(x)v'(x).",
+        "expr": "u_prime*(c*x + d) + (a*x + b)*v_prime",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  }
+]

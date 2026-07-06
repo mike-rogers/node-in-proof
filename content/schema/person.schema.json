@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-tech-tree/schema/person.schema.json",
+  "title": "Person",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "lived": { "type": "string", "minLength": 1 },
+    "note": { "type": "string" }
+  },
+  "required": ["id", "name", "lived"],
+  "additionalProperties": false
+}

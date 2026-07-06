@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-tech-tree/schema/codex.schema.json",
+  "title": "CodexEntry",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+    "date": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "cast": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "kind": {
+      "enum": ["breakthrough", "confrontation", "adoption", "tragedy", "irony", "rejection"]
+    },
+    "body": { "type": "string", "minLength": 1 },
+    "refs": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["id", "date", "title", "cast", "kind", "body", "refs"],
+  "additionalProperties": false
+}

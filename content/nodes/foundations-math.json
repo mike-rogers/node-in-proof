@@ -1,0 +1,89 @@
+[
+  {
+    "id": "algebra",
+    "title": "Algebra",
+    "type": "math",
+    "cluster": "foundations-math",
+    "summary": "Manipulating symbolic equations by isolating variables and expanding expressions.",
+    "body": "Algebra here means the manipulation of symbolic equations: isolating a variable via inverse operations, and expanding or factoring polynomial expressions. The core move used throughout physics is treating an equation as balanced — whatever you do to one side, you do to the other — and the core failure mode is losing track of a sign when you do it. $a x + b = c$ is solved by subtracting $b$ from both sides then dividing by $a$; $(x+a)(x+b)$ expands by distributing each term of the first factor across the second.",
+    "tiers": {
+      "t1": "Can restate why a term must be isolated by inverse operations, and can spot common sign-error mistakes when distributing or moving terms.",
+      "t2": "Can solve linear equations and expand polynomial products by hand.",
+      "t3": "Can transfer algebraic manipulation to unfamiliar multi-step physics setups, e.g. isolating a variable buried inside a formula."
+    },
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Paul's Online Math Notes — Algebra",
+        "url": "https://tutorial.math.lamar.edu/Classes/Alg/Alg.aspx",
+        "note": "Reference for solving equations and polynomial expansion.",
+        "tier": 2
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Solve and check your own equation",
+        "kind": "computation",
+        "body": "Pick your own integers $a$, $b$, $c$ (with $a \\neq 0$) and solve $ax+b=c$ by hand. Plug your value of $x$ back into the original equation with a calculator to confirm both sides match."
+      }
+    ]
+  },
+  {
+    "id": "calculus",
+    "title": "Single-Variable Calculus",
+    "type": "math",
+    "cluster": "foundations-math",
+    "summary": "Differentiating polynomials and products using the power, linearity, and product rules.",
+    "body": "This node covers single-variable differentiation: the power rule ($\\frac{d}{dx} x^n = n x^{n-1}$), linearity (the derivative of a sum is the sum of derivatives, and constants differentiate to zero), and the product rule ($\\frac{d}{dx}[u v] = u'v + uv'$). Physics uses derivatives to talk about rates of change — velocity as $\\frac{dx}{dt}$, and so on — so fluency here is a prerequisite for essentially everything downstream.",
+    "tiers": {
+      "t1": "Can state the power, linearity, and product rules, and identify when a derivative computation misapplies one of them.",
+      "t2": "Can differentiate polynomials and products of simple functions using the power and product rules.",
+      "t3": "Can apply differentiation to unfamiliar rate-of-change problems in physical contexts."
+    },
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Paul's Online Math Notes — Derivatives",
+        "url": "https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx",
+        "note": "Reference for the power, product, and constant rules.",
+        "tier": 2
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Cross-check a derivative numerically",
+        "kind": "computation",
+        "body": "Differentiate a polynomial of your choosing by hand, then verify it against a derivative calculator (e.g. Wolfram Alpha) or by estimating the slope of a tangent line on a graphing tool at a couple of points."
+      }
+    ]
+  },
+  {
+    "id": "complex-numbers",
+    "title": "Complex Numbers",
+    "type": "math",
+    "cluster": "foundations-math",
+    "summary": "Arithmetic with i, defined by i^2 = -1: multiplication, conjugates, and modulus.",
+    "body": "Complex numbers extend the reals with $i$, defined by $i^2 = -1$. A complex number $a+bi$ multiplies like a binomial with the substitution $i^2=-1$; its conjugate $\\overline{a+bi} = a-bi$ negates only the imaginary part; its modulus $|a+bi| = \\sqrt{a^2+b^2}$ is its distance from the origin in the complex plane. Physics leans on complex numbers to encode phase and oscillation compactly (phasors, wavefunctions), which is why this node exists as a standalone prerequisite rather than being folded into a specific physics node.",
+    "tiers": {
+      "t1": "Can state that i^2 = -1, and identify errors in conjugate or modulus computations.",
+      "t2": "Can multiply complex numbers and compute conjugates and moduli.",
+      "t3": "Can use complex arithmetic fluently inside unfamiliar derivations, e.g. phasors or wavefunctions."
+    },
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Paul's Online Math Notes — Complex Numbers",
+        "url": "https://tutorial.math.lamar.edu/Classes/Alg/ComplexNumbers.aspx",
+        "note": "Reference for complex arithmetic, conjugates, and modulus.",
+        "tier": 2
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Cross-check complex multiplication",
+        "kind": "computation",
+        "body": "Multiply two complex numbers of your choosing by hand, then verify the result with Wolfram Alpha or Python's built-in `complex` type / `cmath` module."
+      }
+    ]
+  }
+]

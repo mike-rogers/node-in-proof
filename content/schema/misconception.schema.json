@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-tech-tree/schema/misconception.schema.json",
+  "title": "Misconception",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+    "nodeId": { "type": "string" },
+    "description": { "type": "string", "minLength": 1 },
+    "correction": { "type": "string", "minLength": 1 }
+  },
+  "required": ["id", "nodeId", "description", "correction"],
+  "additionalProperties": false
+}

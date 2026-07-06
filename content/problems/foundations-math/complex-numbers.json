@@ -1,0 +1,174 @@
+[
+  {
+    "id": "complex-t1-isquared",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "complex-numbers",
+    "exercises": {
+      "complex-numbers": 1
+    },
+    "params": {},
+    "statement": "What is $i^2$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct value.",
+        "expr": "-1",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "-1",
+        "correct": true
+      },
+      {
+        "latex": "1",
+        "correct": false,
+        "misconceptionId": "complex-i-squared-positive"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "complex-t1-conjugate",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "complex-numbers",
+    "exercises": {
+      "complex-numbers": 1
+    },
+    "params": {},
+    "statement": "What is the complex conjugate of $4 - 7i$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct conjugate.",
+        "expr": "4 + 7*I",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "4 + 7i",
+        "correct": true
+      },
+      {
+        "latex": "-4 - 7i",
+        "correct": false,
+        "misconceptionId": "complex-conjugate-sign-error"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "complex-t1-modulus",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "complex-numbers",
+    "exercises": {
+      "complex-numbers": 1
+    },
+    "params": {},
+    "statement": "What is the modulus $|3 + 4i|$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct modulus.",
+        "expr": "5",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "5",
+        "correct": true
+      },
+      {
+        "latex": "7",
+        "correct": false,
+        "misconceptionId": "complex-modulus-sum"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "complex-t2-multiply",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "complex-numbers",
+    "exercises": {
+      "complex-numbers": 1
+    },
+    "params": {
+      "a": {
+        "min": -6,
+        "max": 6
+      },
+      "b": {
+        "min": -6,
+        "max": 6
+      },
+      "c": {
+        "min": -6,
+        "max": 6
+      },
+      "d": {
+        "min": -6,
+        "max": 6
+      }
+    },
+    "statement": "Multiply $(a+bi)(c+di)$ and express the result as $p+qi$, given $a={{a}}$, $b={{b}}$, $c={{c}}$, $d={{d}}$.",
+    "solution": [
+      {
+        "id": "real_part",
+        "prompt": "Compute the real part p = ac - bd.",
+        "expr": "a*c - b*d",
+        "grade": "symbolic"
+      },
+      {
+        "id": "imag_part",
+        "prompt": "Compute the imaginary coefficient q = ad + bc.",
+        "expr": "a*d + b*c",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "complex-t2-modulus-conjugate",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "complex-numbers",
+    "exercises": {
+      "complex-numbers": 1
+    },
+    "params": {
+      "a": {
+        "min": -6,
+        "max": 6
+      },
+      "b": {
+        "min": -6,
+        "max": 6
+      }
+    },
+    "statement": "For $z = a + bi$, given $a={{a}}$, $b={{b}}$, compute its complex conjugate $\\bar z$ and modulus $|z|$.",
+    "solution": [
+      {
+        "id": "conjugate",
+        "prompt": "Write the complex conjugate of z (imaginary part negated).",
+        "expr": "a - b*I",
+        "grade": "symbolic"
+      },
+      {
+        "id": "modulus",
+        "prompt": "Compute the modulus |z| = sqrt(a^2+b^2).",
+        "expr": "sqrt(a**2 + b**2)",
+        "grade": "numeric",
+        "tolerance": 1e-09
+      }
+    ],
+    "verified": true
+  }
+]

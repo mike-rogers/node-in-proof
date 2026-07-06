@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-tech-tree/schema/node.schema.json",
+  "title": "TreeNode",
+  "type": "object",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "resource": {
+      "type": "object",
+      "properties": {
+        "kind": { "enum": ["video", "text", "interactive", "paper"] },
+        "title": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "note": { "type": "string" },
+        "tier": { "enum": [1, 2, 3] }
+      },
+      "required": ["kind", "title", "url"],
+      "additionalProperties": false
+    },
+    "checkpoint": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "kind": { "enum": ["home-experiment", "cross-reference", "computation"] },
+        "body": { "type": "string" }
+      },
+      "required": ["title", "kind", "body"],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "id": { "$ref": "#/$defs/id" },
+    "title": { "type": "string", "minLength": 1 },
+    "type": {
+      "enum": ["math", "concept", "evidence", "postulate", "deadend", "capstone"]
+    },
+    "subtype": { "enum": ["physical", "methodological"] },
+    "status": { "enum": ["active", "relaxed", "falsified"] },
+    "cluster": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "body": { "type": "string", "minLength": 1 },
+    "tiers": {
+      "type": "object",
+      "properties": {
+        "t1": { "type": "string", "minLength": 1 },
+        "t2": { "type": "string", "minLength": 1 },
+        "t3": { "type": "string", "minLength": 1 }
+      },
+      "required": ["t1", "t2", "t3"],
+      "additionalProperties": false
+    },
+    "killedBy": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "basis": {
+      "type": "object",
+      "properties": {
+        "historical": {
+          "type": "object",
+          "properties": {
+            "type": { "enum": ["math", "concept", "evidence", "postulate", "deadend", "capstone"] },
+            "note": { "type": "string" }
+          },
+          "required": ["type", "note"],
+          "additionalProperties": false
+        },
+        "modern": {
+          "type": "object",
+          "properties": {
+            "type": { "enum": ["math", "concept", "evidence", "postulate", "deadend", "capstone"] },
+            "note": { "type": "string" }
+          },
+          "required": ["type", "note"],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/resource" }
+    },
+    "checkpoints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/checkpoint" }
+    }
+  },
+  "required": ["id", "title", "type", "cluster", "summary", "body", "resources", "checkpoints"],
+  "additionalProperties": false
+}

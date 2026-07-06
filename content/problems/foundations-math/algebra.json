@@ -1,0 +1,194 @@
+[
+  {
+    "id": "algebra-t1-distribute",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "algebra",
+    "exercises": {
+      "algebra": 1
+    },
+    "params": {},
+    "statement": "Simplify $-(x+3) + x^2$.",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct simplification.",
+        "expr": "x**2 - x - 3",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "x^2 - x - 3",
+        "correct": true
+      },
+      {
+        "latex": "x^2 - x + 3",
+        "correct": false,
+        "misconceptionId": "algebra-distribute-sign-error"
+      },
+      {
+        "latex": "x^3 - 3",
+        "correct": false,
+        "misconceptionId": "algebra-combine-unlike-terms"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "algebra-t1-solve-linear",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "algebra",
+    "exercises": {
+      "algebra": 1
+    },
+    "params": {},
+    "statement": "Solve $x + 7 = 12$ for $x$.",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct value of x.",
+        "expr": "5",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "x = 5",
+        "correct": true
+      },
+      {
+        "latex": "x = 19",
+        "correct": false,
+        "misconceptionId": "algebra-move-term-no-flip"
+      },
+      {
+        "latex": "x = -5",
+        "correct": false,
+        "misconceptionId": "algebra-distribute-sign-error"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "algebra-t1-expand-binomial-concept",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "algebra",
+    "exercises": {
+      "algebra": 1
+    },
+    "params": {},
+    "statement": "Which expression equals $(x-2)(x+5)$?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct expansion.",
+        "expr": "x**2 + 3*x - 10",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "x^2 + 3x - 10",
+        "correct": true
+      },
+      {
+        "latex": "x^2 - 10",
+        "correct": false,
+        "misconceptionId": "algebra-combine-unlike-terms"
+      },
+      {
+        "latex": "x^2 - 3x - 10",
+        "correct": false,
+        "misconceptionId": "algebra-move-term-no-flip"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "algebra-t2-linear-equation",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "algebra",
+    "exercises": {
+      "algebra": 1
+    },
+    "params": {
+      "a": {
+        "set": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "b": {
+        "min": -10,
+        "max": 10
+      },
+      "c": {
+        "min": -10,
+        "max": 10
+      }
+    },
+    "statement": "Solve $ax + b = c$ for $x$, given $a={{a}}$, $b={{b}}$, $c={{c}}$.",
+    "solution": [
+      {
+        "id": "isolate_term",
+        "prompt": "Subtract b from both sides to isolate the term containing x.",
+        "expr": "c - b",
+        "grade": "symbolic"
+      },
+      {
+        "id": "solve_x",
+        "prompt": "Divide by a to solve for x.",
+        "expr": "isolate_term / a",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "algebra-t2-expand-binomial",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "algebra",
+    "exercises": {
+      "algebra": 1
+    },
+    "params": {
+      "a": {
+        "min": -9,
+        "max": 9
+      },
+      "b": {
+        "min": -9,
+        "max": 9
+      }
+    },
+    "statement": "Expand $(x+a)(x+b)$, given $a={{a}}$, $b={{b}}$.",
+    "solution": [
+      {
+        "id": "cross_terms",
+        "prompt": "Write the sum of the cross terms (outer + inner products) from expanding (x+a)(x+b), in terms of x.",
+        "expr": "a*x + b*x",
+        "grade": "symbolic"
+      },
+      {
+        "id": "expanded",
+        "prompt": "Combine everything into the fully expanded polynomial in x.",
+        "expr": "x**2 + cross_terms + a*b",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "from": "algebra",
+    "to": "calculus",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Differentiation rules are algebraic manipulations of exponents and products; T1 algebra fluency (sign discipline, expansion) is assumed."
+  },
+  {
+    "from": "algebra",
+    "to": "complex-numbers",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Complex multiplication and conjugation are binomial algebra with the substitution i^2 = -1; T1 algebra fluency is assumed."
+  }
+]

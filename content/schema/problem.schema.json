@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-tech-tree/schema/problem.schema.json",
+  "title": "ProblemTemplate",
+  "type": "object",
+  "$defs": {
+    "paramSpec": {
+      "type": "object",
+      "properties": {
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "set": {
+          "type": "array",
+          "items": { "type": ["number", "string"] }
+        },
+        "constraint": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "solutionStep": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "prompt": { "type": "string", "minLength": 1 },
+        "expr": { "type": "string", "minLength": 1 },
+        "grade": { "enum": ["symbolic", "numeric", "exact-choice"] },
+        "tolerance": { "type": "number" },
+        "nodeAttribution": { "type": "string" }
+      },
+      "required": ["id", "prompt", "expr", "grade"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "grade": { "const": "numeric" } } },
+          "then": { "required": ["tolerance"] }
+        }
+      ]
+    },
+    "choice": {
+      "type": "object",
+      "properties": {
+        "latex": { "type": "string", "minLength": 1 },
+        "correct": { "type": "boolean" },
+        "misconceptionId": { "type": "string" }
+      },
+      "required": ["latex", "correct"],
+      "additionalProperties": false
+    },
+    "plantedError": {
+      "type": "object",
+      "properties": {
+        "stepId": { "type": "string" },
+        "errorClass": { "enum": ["conceptual", "procedural", "transcription", "notation"] },
+        "explanation": { "type": "string", "minLength": 1 }
+      },
+      "required": ["stepId", "errorClass", "explanation"],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" },
+    "kind": { "enum": ["concept-mcq", "faded-worked", "find-the-error", "transfer"] },
+    "tier": { "enum": [1, 2, 3] },
+    "primaryNode": { "type": "string" },
+    "exercises": {
+      "type": "object",
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 },
+      "minProperties": 1
+    },
+    "params": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/paramSpec" }
+    },
+    "statement": { "type": "string", "minLength": 1 },
+    "solution": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/solutionStep" },
+      "minItems": 1
+    },
+    "choices": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/choice" }
+    },
+    "plantedError": { "$ref": "#/$defs/plantedError" },
+    "verified": { "type": "boolean" }
+  },
+  "required": ["id", "kind", "tier", "primaryNode", "exercises", "params", "statement", "solution", "verified"],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "concept-mcq" } } },
+      "then": { "required": ["choices"] }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "find-the-error" } } },
+      "then": { "required": ["plantedError"] }
+    }
+  ]
+}

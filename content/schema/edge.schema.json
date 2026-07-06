@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physics-tech-tree/schema/edge.schema.json",
+  "title": "Edge",
+  "type": "object",
+  "properties": {
+    "from": { "type": "string" },
+    "to": { "type": "string" },
+    "kind": { "enum": ["requires", "supports", "forces"] },
+    "tierRequired": { "enum": [1, 2, 3] },
+    "weight": { "enum": [1, 2, 3, 4, 5] },
+    "note": { "type": "string" },
+    "basisOnly": { "enum": ["historical", "modern"] }
+  },
+  "required": ["from", "to", "kind"],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "supports" } } },
+      "then": { "required": ["from", "to", "kind", "weight", "note"] }
+    },
+    {
+      "if": { "not": { "properties": { "kind": { "const": "requires" } } } },
+      "then": { "not": { "required": ["tierRequired"] } }
+    },
+    {
+      "if": { "not": { "properties": { "kind": { "const": "supports" } } } },
+      "then": { "not": { "required": ["weight"] } }
+    }
+  ]
+}

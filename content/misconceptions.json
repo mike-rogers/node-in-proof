@@ -1,0 +1,56 @@
+[
+  {
+    "id": "algebra-distribute-sign-error",
+    "nodeId": "algebra",
+    "description": "Distributing a negative sign across a parenthesis only flips the sign of the first term inside, leaving the rest unchanged.",
+    "correction": "A leading negative (or any coefficient) distributes across every term inside the parenthesis, not just the first: $-(x+3) = -x-3$, not $-x+3$."
+  },
+  {
+    "id": "algebra-combine-unlike-terms",
+    "nodeId": "algebra",
+    "description": "Terms with different powers of the variable (e.g. $x^2$ and $x$) can be added or merged together as if they were like terms.",
+    "correction": "Only terms with identical variable parts (same base and exponent) combine. $x^2 - x$ stays as two terms; it is not $x$ or $x^3$."
+  },
+  {
+    "id": "algebra-move-term-no-flip",
+    "nodeId": "algebra",
+    "description": "When a term is moved across the equals sign, its sign stays the same instead of flipping.",
+    "correction": "Moving a term across the equals sign is equivalent to subtracting it from both sides, which flips its sign: from $x+7=12$ you get $x=12-7$, not $x=12+7$."
+  },
+  {
+    "id": "calculus-power-rule-drop-exponent",
+    "nodeId": "calculus",
+    "description": "The power rule is applied as $\\frac{d}{dx}x^n = n x^n$, forgetting to decrement the exponent.",
+    "correction": "The power rule decrements the exponent by one: $\\frac{d}{dx}x^n = n x^{n-1}$."
+  },
+  {
+    "id": "calculus-product-rule-as-product-of-derivatives",
+    "nodeId": "calculus",
+    "description": "The derivative of a product of two functions is believed to equal the product of their derivatives, $(uv)' = u'v'$.",
+    "correction": "The product rule is $(uv)' = u'v + uv'$ — each factor is differentiated in turn while the other is held as-is, and the two results are added."
+  },
+  {
+    "id": "calculus-constant-derivative-nonzero",
+    "nodeId": "calculus",
+    "description": "The derivative of an additive constant term is believed to be the constant itself, rather than zero.",
+    "correction": "A constant does not change as $x$ changes, so its rate of change — its derivative — is zero: $\\frac{d}{dx}[7] = 0$."
+  },
+  {
+    "id": "complex-i-squared-positive",
+    "nodeId": "complex-numbers",
+    "description": "$i^2$ is believed to equal $1$ rather than $-1$.",
+    "correction": "$i$ is defined by $i^2 = -1$; this substitution is what makes complex multiplication produce a real term from $i \\cdot i$."
+  },
+  {
+    "id": "complex-conjugate-sign-error",
+    "nodeId": "complex-numbers",
+    "description": "The complex conjugate of $a+bi$ is computed by negating the real part instead of the imaginary part, giving $-a+bi$.",
+    "correction": "The conjugate negates only the imaginary part: $\\overline{a+bi} = a-bi$."
+  },
+  {
+    "id": "complex-modulus-sum",
+    "nodeId": "complex-numbers",
+    "description": "The modulus of $a+bi$ is computed as $a+b$ (summing the components) instead of $\\sqrt{a^2+b^2}$.",
+    "correction": "The modulus is the distance from the origin in the complex plane, found via the Pythagorean theorem: $|a+bi| = \\sqrt{a^2+b^2}$."
+  }
+]
