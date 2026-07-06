@@ -264,5 +264,68 @@
     "kind": "requires",
     "tierRequired": 1,
     "note": "Understanding the equivalence requires already knowing both formalisms it relates."
+  },
+  {
+    "from": "wave-packets",
+    "to": "psi-as-real-wave",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "The spreading-packet argument against psi as a real wave requires already knowing wave packet dispersion."
+  },
+  {
+    "from": "wave-mechanics",
+    "to": "psi-as-real-wave",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "The configuration-space argument requires already knowing the Schrodinger equation this dead end misreads."
+  },
+  {
+    "from": "born-rule",
+    "to": "psi-as-real-wave",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Appreciating why this interpretation is unnecessary requires already having the superseding Born-rule interpretation."
+  },
+  {
+    "from": "fourier-uncertainty",
+    "to": "uncertainty-principle",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "The physical bound is the pure-math bound with physical meaning attached by two postulates."
+  },
+  {
+    "from": "de-broglie",
+    "to": "uncertainty-principle",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "p = hbar k is what converts Delta-k into Delta-p."
+  },
+  {
+    "from": "born-rule",
+    "to": "uncertainty-principle",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Delta-x and Delta-p only mean anything physical once |psi|^2 is a probability density."
+  },
+  {
+    "from": "wave-mechanics",
+    "to": "uncertainty-principle",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Position- and momentum-space wavefunctions being Fourier partners is a fact about the Schrodinger-equation formalism."
+  },
+  {
+    "from": "uncertainty-principle",
+    "to": "exact-trajectories",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Understanding what this dead end gets wrong requires already having the actual uncertainty principle."
+  },
+  {
+    "from": "uncertainty-principle",
+    "to": "heisenberg-microscope",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Understanding why the disturbance heuristic is imprecise requires already having the actual (state-intrinsic) uncertainty principle."
   }
 ]

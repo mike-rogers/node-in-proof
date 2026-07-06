@@ -1,0 +1,194 @@
+[
+  {
+    "id": "uncertainty-principle-t1-not-disturbance",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "uncertainty-principle",
+    "exercises": {
+      "uncertainty-principle": 1
+    },
+    "params": {},
+    "statement": "What does $\\Delta x \\cdot \\Delta p \\geq \\hbar/2$ fundamentally describe?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct description.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{An inherent property of the quantum state itself, present even without any measurement}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{The disturbance caused by measuring position and momentum simultaneously}",
+        "correct": false,
+        "misconceptionId": "uncertainty-principle-measurement-disturbance-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "uncertainty-principle-t1-not-hidden-values",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "uncertainty-principle",
+    "exercises": {
+      "uncertainty-principle": 1
+    },
+    "params": {},
+    "statement": "Does a quantum particle secretly have exact, simultaneous values of position and momentum that we simply can't measure together?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{No --- the state itself doesn't admit simultaneously sharp values of both}",
+        "correct": true
+      },
+      {
+        "latex": "\\text{Yes, it has exact values, we just can't access them experimentally}",
+        "correct": false,
+        "misconceptionId": "uncertainty-principle-hidden-values-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "uncertainty-principle-t1-exact-bound",
+    "kind": "concept-mcq",
+    "tier": 1,
+    "primaryNode": "uncertainty-principle",
+    "exercises": {
+      "uncertainty-principle": 1
+    },
+    "params": {},
+    "statement": "Where does the specific bound $\\hbar/2$ come from?",
+    "solution": [
+      {
+        "id": "answer",
+        "prompt": "Select the correct answer.",
+        "expr": "0",
+        "grade": "exact-choice"
+      }
+    ],
+    "choices": [
+      {
+        "latex": "\\text{It follows precisely from } \\Delta x \\cdot \\Delta k \\geq 1/2 \\text{ combined with } p=\\hbar k",
+        "correct": true
+      },
+      {
+        "latex": "\\text{It's an experimentally-fitted approximate value}",
+        "correct": false,
+        "misconceptionId": "uncertainty-principle-arbitrary-bound-misconception"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "uncertainty-principle-t2-gaussian-minimum",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "uncertainty-principle",
+    "exercises": {
+      "uncertainty-principle": 1
+    },
+    "params": {
+      "sigma": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "statement": "A Gaussian wave packet has spread $\\sigma={{sigma}}$ (so $\\Delta x = \\sigma$). Compute $\\Delta k$, then $\\Delta p$ via de Broglie, then the physical uncertainty product.",
+    "solution": [
+      {
+        "id": "delta_x",
+        "prompt": "Write \u0394x = \u03c3.",
+        "expr": "sigma",
+        "grade": "symbolic"
+      },
+      {
+        "id": "delta_k",
+        "prompt": "Write \u0394k = 1/(2\u03c3) (the Gaussian saturates the Fourier bound).",
+        "expr": "1/(2*sigma)",
+        "grade": "symbolic"
+      },
+      {
+        "id": "delta_p",
+        "prompt": "Convert \u0394k to \u0394p using p = \u0127k.",
+        "expr": "hbar*delta_k",
+        "grade": "symbolic"
+      },
+      {
+        "id": "product",
+        "prompt": "Compute \u0394x\u00b7\u0394p, confirming it equals \u0127/2 exactly.",
+        "expr": "delta_x*delta_p",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  },
+  {
+    "id": "uncertainty-principle-t2-general-bound",
+    "kind": "faded-worked",
+    "tier": 2,
+    "primaryNode": "uncertainty-principle",
+    "exercises": {
+      "uncertainty-principle": 1
+    },
+    "params": {
+      "deltax": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "r": {
+        "set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "statement": "A wave packet has $\\Delta x = {{deltax}}$, with Fourier partner spread $r={{r}}$ times the minimum allowed value for that \u0394x. Compute \u0394p and the physical uncertainty product.",
+    "solution": [
+      {
+        "id": "delta_k",
+        "prompt": "Write \u0394k = r/(2\u0394x).",
+        "expr": "r/(2*deltax)",
+        "grade": "symbolic"
+      },
+      {
+        "id": "delta_p",
+        "prompt": "Convert \u0394k to \u0394p using p = \u0127k.",
+        "expr": "hbar*delta_k",
+        "grade": "symbolic"
+      },
+      {
+        "id": "product",
+        "prompt": "Compute \u0394x\u00b7\u0394p, confirming it equals \u0127r/2 \u2265 \u0127/2 since r \u2265 1.",
+        "expr": "deltax*delta_p",
+        "grade": "symbolic"
+      }
+    ],
+    "verified": true
+  }
+]

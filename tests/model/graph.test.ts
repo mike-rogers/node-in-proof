@@ -76,12 +76,12 @@ describe("load()", () => {
     const graph = buildGraph(nodes, edges);
     // algebra reaches every other node except observables-only, which still
     // has no requires edges pointing to it (it's a requires-parent of
-    // matrix-mechanics, never a child) -- 20 nodes total, so 18 descendants.
-    expect(load(graph, "algebra")).toBe(18);
+    // matrix-mechanics, never a child) -- 24 nodes total, so 22 descendants.
+    expect(load(graph, "algebra")).toBe(22);
     // calculus -> probability-stddev, fourier-analysis, harmonic-oscillator,
     // and transitively everything else except algebra, complex-numbers, and
     // observables-only.
-    expect(load(graph, "calculus")).toBe(16);
+    expect(load(graph, "calculus")).toBe(20);
   });
 });
 

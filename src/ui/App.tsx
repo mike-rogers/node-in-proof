@@ -23,6 +23,10 @@ export function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  if (route.view === "node") return <NodeDetail nodeId={route.id} />;
+  // key={route.id} forces a fresh NodeDetail instance per node -- without it,
+  // React reuses the same component across a nodeId prop change (same
+  // component type, same tree position), so the previously-selected tab
+  // would silently carry over to the next node instead of resetting to Learn.
+  if (route.view === "node") return <NodeDetail key={route.id} nodeId={route.id} />;
   return <Map />;
 }

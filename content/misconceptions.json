@@ -214,5 +214,23 @@
     "nodeId": "same-machine",
     "description": "One formalism (often wave mechanics, being more visualizable) is assumed to be more fundamentally 'true' than the other.",
     "correction": "Neither formalism is more fundamental; they are equivalent representations of the same theory, related by a change of representation."
+  },
+  {
+    "id": "uncertainty-principle-measurement-disturbance-misconception",
+    "nodeId": "uncertainty-principle",
+    "description": "Δx·Δp ≥ ħ/2 is believed to describe a disturbance caused by the act of measuring position and momentum simultaneously.",
+    "correction": "The bound is a property of the quantum state itself, present whether or not any measurement is performed — not a disturbance caused by measurement (the heisenberg-microscope dead end is exactly this mistake)."
+  },
+  {
+    "id": "uncertainty-principle-hidden-values-misconception",
+    "nodeId": "uncertainty-principle",
+    "description": "A quantum particle is believed to secretly have exact, simultaneous values of position and momentum that we simply cannot measure together.",
+    "correction": "For the mainstream (Copenhagen-style) reading this tree builds, the state itself does not admit simultaneously sharp values of both — this isn't just an unmeasurable fact about the particle (the exact-trajectories dead end is exactly this mistake)."
+  },
+  {
+    "id": "uncertainty-principle-arbitrary-bound-misconception",
+    "nodeId": "uncertainty-principle",
+    "description": "The specific bound ħ/2 is believed to be an approximate or experimentally-fitted value.",
+    "correction": "ħ/2 follows precisely from the Fourier uncertainty bound (Δx·Δk ≥ 1/2) combined with de Broglie's p=ħk — it is exact, not a fitted approximation."
   }
 ]

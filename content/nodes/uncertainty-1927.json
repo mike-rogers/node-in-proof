@@ -520,5 +520,127 @@
         "body": "Cross-reference a textbook's treatment of a simple system (e.g. the harmonic oscillator) solved via both formalisms, and confirm the energy levels reported agree."
       }
     ]
+  },
+  {
+    "id": "psi-as-real-wave",
+    "title": "ψ as a Real Wave",
+    "type": "deadend",
+    "status": "falsified",
+    "cluster": "uncertainty-1927",
+    "killedBy": ["wave-packets", "wave-mechanics", "born-rule"],
+    "summary": "Schrödinger's early hope: the wavefunction ψ is a literal physical wave, like sound or water, rather than a probability amplitude.",
+    "body": "When Schrödinger introduced his equation in 1926, he hoped ψ might be a literal, physical wave — perhaps a smeared-out charge density — existing in ordinary space, giving quantum mechanics a continuous, intuitive picture free of Bohr's discontinuous 'quantum jumps'. Two things kill this hope. First, a wave packet describing a localized particle inevitably spreads out over time (dispersion, as the wave-packets node discusses); yet particles are detected as sharp, localized clicks, not smears that grow forever — a real physical wave doesn't behave the way detection events do. Second, and more decisively: for a system of more than one particle, ψ is a function of *all* the particles' coordinates at once — it lives in 3N-dimensional configuration space for N particles, not in the 3 dimensions of physical space. A sound wave or water wave exists in the same space we do; a two-electron wavefunction does not, and so cannot be a literal wave 'out there' in that space. The Born rule resolves the puzzle by treating ψ not as a physical medium at all, but as a probability amplitude — a bookkeeping device for prediction, with no requirement that it occupy physical space the way a real wave would.",
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Wave function",
+        "url": "https://en.wikipedia.org/wiki/Wave_function",
+        "note": "Covers the interpretive history, including Schrödinger's original hopes for ψ.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Cross-check the spreading argument",
+        "kind": "cross-reference",
+        "body": "Cross-reference the wave-packets node's discussion of dispersion and confirm you can restate why a spreading wave packet is hard to reconcile with sharply localized detection events."
+      },
+      {
+        "title": "Cross-check the configuration-space argument",
+        "kind": "cross-reference",
+        "body": "Cross-reference a textbook or Wikipedia discussion of the many-particle Schrödinger equation and confirm you can restate why a wavefunction for two or more particles cannot be a literal wave in ordinary 3D space."
+      }
+    ]
+  },
+  {
+    "id": "exact-trajectories",
+    "title": "Exact, Merely-Hidden Trajectories",
+    "type": "deadend",
+    "status": "falsified",
+    "cluster": "uncertainty-1927",
+    "killedBy": ["uncertainty-principle"],
+    "summary": "The classical-minded hope that a particle always has a precise, simultaneous position and momentum, merely hidden from measurement.",
+    "body": "Carried over from Newtonian intuition: a particle should always *have* a definite position and momentum tracing out a precise trajectory, even if something about quantum measurement prevents us from ever knowing both at once. This dead end treats the uncertainty as purely epistemic — a limit on our knowledge, not on what the particle possesses. The uncertainty principle, once established, closes this off for mainstream quantum mechanics: Δx·Δp ≥ ħ/2 is not a statement about measurement limits on a system that secretly has sharp values; it is a statement that the quantum state itself does not admit simultaneously sharp values of both. This is worth stating carefully rather than overclaiming: De Broglie–Bohm (pilot-wave) theory is a live, empirically-equivalent reformulation of quantum mechanics that *does* restore definite particle trajectories at all times — at the cost of explicit, built-in nonlocality. This tree describes the mainstream historical development of quantum mechanics, not an adjudication of that interpretive debate; 'killed' here means killed for the standard Copenhagen-style reading this tree has been building, not universally settled.",
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Uncertainty principle",
+        "url": "https://en.wikipedia.org/wiki/Uncertainty_principle",
+        "note": "Reference for the ontological (not merely epistemic) reading of the uncertainty principle.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Cross-check ontological vs. epistemic",
+        "kind": "cross-reference",
+        "body": "Cross-reference the uncertainty-principle node's own derivation and confirm you can restate why the bound is a property of the state itself, not merely a limit on measurement."
+      },
+      {
+        "title": "Cross-check the acknowledged exception",
+        "kind": "cross-reference",
+        "body": "Cross-reference a textbook or Wikipedia account of De Broglie–Bohm theory and confirm you can state what it keeps (definite trajectories) and what it gives up (locality) to do so."
+      }
+    ]
+  },
+  {
+    "id": "heisenberg-microscope",
+    "title": "Heisenberg's Microscope",
+    "type": "deadend",
+    "status": "falsified",
+    "cluster": "uncertainty-1927",
+    "killedBy": ["uncertainty-principle"],
+    "summary": "Heisenberg's own 1927 thought experiment: a gamma-ray microscope's measurement disturbance as the origin of uncertainty — vivid, but not the actual derivation.",
+    "body": "In 1927, Heisenberg argued that to see an electron's position, you must bounce light off it; higher resolution requires shorter-wavelength (higher-momentum) gamma rays, whose recoil imparts a larger, less predictable kick to the electron's momentum. This gives a heuristic trade-off resembling Δx·Δp~h, and it did more than anything else to popularize the uncertainty principle. But it is imprecise: it frames the uncertainty as a *disturbance* caused by the act of measurement, whereas the uncertainty principle (once derived from the postulates in this tree) is a property of the quantum state itself, present whether or not any measurement is performed at all. Niels Bohr pushed back on Heisenberg's own reasoning almost immediately in 1927, correcting technical errors in the original argument and reframing it around wave-particle duality and diffraction limits rather than simple recoil kicks. (The fuller story of that exchange belongs to a codex entry not yet written in this tree — drama waits for a later milestone.) This node is preserved as a dead end not because the microscope is a *useless* teaching device — it remains a vivid, roughly-right-order-of-magnitude analogy — but because treating it as the actual *derivation* of the uncertainty principle, rather than a suggestive heuristic, is the mistake.",
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Heisenberg's microscope",
+        "url": "https://en.wikipedia.org/wiki/Heisenberg's_microscope",
+        "note": "Reference for the original argument and Bohr's contemporaneous correction.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Cross-check Heisenberg's own argument",
+        "kind": "cross-reference",
+        "body": "Cross-reference Heisenberg's original gamma-ray microscope argument and confirm you can restate why higher resolution requires a larger momentum disturbance."
+      },
+      {
+        "title": "Order-of-magnitude check",
+        "kind": "computation",
+        "body": "For a gamma ray able to resolve position to within Δx, estimate the recoil momentum kick Δp ~ h/Δx it imparts, and confirm the product Δx·Δp comes out the right order of magnitude versus ħ/2 — despite the heuristic being conceptually imprecise about *why* the bound exists."
+      }
+    ]
+  },
+  {
+    "id": "uncertainty-principle",
+    "title": "The Uncertainty Principle",
+    "type": "capstone",
+    "cluster": "uncertainty-1927",
+    "summary": "Δx·Δp ≥ ħ/2 — the physical uncertainty principle, following from the Fourier uncertainty bound once de Broglie's relation and the Born rule attach physical meaning to it.",
+    "body": "This is where the whole vertical converges. The fourier-uncertainty node establishes a pure-math fact: for any function and its Fourier transform, Δx·Δk ≥ 1/2. Two postulates convert this into physics. First, de Broglie's $p=\\hbar k$ lets us trade Δk for Δp: substituting $\\Delta k = \\Delta p/\\hbar$ turns the bound into $\\Delta x \\cdot \\Delta p \\geq \\hbar/2$. Second, the Born rule is what makes 'Δx is a standard deviation' mean anything physical in the first place — without $|\\psi|^2$ as a probability density, there is no physical distribution to take a standard deviation of. (Planck's constant $\\hbar$ itself traces back to the Planck–Einstein relation, consumed transitively through de Broglie's own postulate audit.) The result, $\\Delta x \\cdot \\Delta p \\geq \\hbar/2$, is not a statement about measurement disturbance (see heisenberg-microscope) and not a limit on hidden exact values (see exact-trajectories) — it is a property of the quantum state itself, forced by the same Cauchy–Schwarz-flavored math that bounds any wave and its Fourier transform, now carrying physical units via two explicit, visible postulates.",
+    "tiers": {
+      "t1": "Can state that Δx·Δp ≥ ħ/2 follows from the Fourier uncertainty bound plus de Broglie's p=ħk and the Born rule, and can identify the errors of treating it as measurement disturbance or as a limit on hidden exact values.",
+      "t2": "Can derive the physical bound from the Fourier uncertainty bound for a Gaussian and for a general wave packet.",
+      "t3": "Can apply the bound to an unfamiliar physical estimation problem."
+    },
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Uncertainty principle",
+        "url": "https://en.wikipedia.org/wiki/Uncertainty_principle",
+        "note": "Reference for the physical bound and its history.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Single-slit laser spread",
+        "kind": "home-experiment",
+        "body": "Shine a laser through a single narrow slit and observe the diffraction pattern on a screen. Narrow the slit further and confirm the diffraction spread increases — a photon version of the same Δx-Δp trade-off, signature checkpoint of this node per this project's own architecture notes."
+      }
+    ]
   }
 ]
