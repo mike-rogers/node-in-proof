@@ -72,14 +72,16 @@ describe("load()", () => {
     expect(load(graph, "e")).toBe(0);
   });
 
-  it("real demo content: algebra's load covers the whole trunk", () => {
+  it("real demo content: algebra's load covers everything but the isolated methodological postulate", () => {
     const graph = buildGraph(nodes, edges);
-    // algebra -> {calculus, complex-numbers, probability-stddev} -> ... -> every
-    // other node in the vertical-1 classical/math trunk (M1b stage 1).
-    expect(load(graph, "algebra")).toBe(8);
+    // algebra reaches every other node except observables-only, which has no
+    // requires edges yet (M1b stage 2) -- 17 nodes total, so 15 descendants.
+    expect(load(graph, "algebra")).toBe(15);
     // calculus -> probability-stddev, fourier-analysis, harmonic-oscillator,
-    // and transitively fourier-uncertainty, wave-packets, superposition.
-    expect(load(graph, "calculus")).toBe(6);
+    // and transitively the rest of the trunk plus the quantum evidence/
+    // postulate stage hanging off it (everything except algebra,
+    // complex-numbers, and observables-only).
+    expect(load(graph, "calculus")).toBe(13);
   });
 });
 

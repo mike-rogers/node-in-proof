@@ -1,0 +1,422 @@
+[
+  {
+    "id": "probability-stddev",
+    "title": "Probability & Standard Deviation",
+    "type": "math",
+    "cluster": "uncertainty-1927",
+    "summary": "The spread of a probability distribution, quantified by variance and its square root, the standard deviation.",
+    "body": "For a distribution of values $x$ with probabilities $p(x)$, the mean is $\\langle x\\rangle = \\sum p(x)\\,x$. The variance is the mean squared deviation from the mean, $\\text{Var} = \\langle (x-\\langle x\\rangle)^2\\rangle$, which expands algebraically to the more convenient shortcut $\\text{Var} = \\langle x^2\\rangle - \\langle x\\rangle^2$. The standard deviation is $\\sigma = \\sqrt{\\text{Var}}$: a single number measuring how spread out the distribution is. None of this assumes anything physical — it is a fact about any weighted collection of numbers, whether they come from a die roll, a measurement error, or (much later in this tree) a wavefunction.",
+    "tiers": {
+      "t1": "Can state the definitions of mean, variance, and standard deviation, and spot common errors (confusing variance with standard deviation, forgetting to square deviations, or confusing spread with uncertainty in the mean itself).",
+      "t2": "Can compute mean, variance, and standard deviation for a simple discrete distribution using the ⟨x²⟩−⟨x⟩² shortcut.",
+      "t3": "Can apply the shortcut to an unfamiliar weighting function, not just a textbook probability table."
+    },
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Standard deviation",
+        "url": "https://en.wikipedia.org/wiki/Standard_deviation",
+        "note": "Reference for the definitions and the ⟨x²⟩−⟨x⟩² shortcut.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Compute a standard deviation by hand, then check it",
+        "kind": "computation",
+        "body": "Pick 5 numbers of your choosing. Compute their standard deviation by hand using $\\sigma = \\sqrt{\\langle x^2\\rangle - \\langle x\\rangle^2}$, then check your answer against Python's `statistics.pstdev()` or a spreadsheet's `STDEV`/`STDEVP` function."
+      }
+    ]
+  },
+  {
+    "id": "fourier-analysis",
+    "title": "Fourier Analysis",
+    "type": "math",
+    "cluster": "uncertainty-1927",
+    "summary": "Representing a periodic function as a sum of sinusoids (or complex exponentials) at multiples of a base frequency.",
+    "body": "Any reasonably well-behaved periodic function can be written as a sum — generally an infinite sum — of sines and cosines at integer multiples of a base (angular) frequency $\\omega$. Using complex numbers, this is often cleaner in complex-exponential form via Euler's formula, $\\cos\\theta = \\tfrac{1}{2}(e^{i\\theta}+e^{-i\\theta})$: a single sinusoid becomes a pair of counter-rotating complex exponentials, and a general periodic function becomes a sum (or, for non-periodic functions, an integral — the Fourier transform) over such exponentials at every frequency. Computing the coefficients of that sum uses calculus (an integral over one period); writing the exponentials uses complex numbers. This node is purely mathematical machinery — it says nothing yet about what the function represents.",
+    "tiers": {
+      "t1": "Can state that periodic functions decompose into sums of sinusoids at multiple frequencies, and spot common errors (treating a function as a single sinusoid, confusing angular frequency ω with ordinary frequency f, or misremembering Euler's formula).",
+      "t2": "Can convert between real (amplitude-phase) and complex-exponential forms of a sinusoid.",
+      "t3": "Can apply Fourier decomposition to an unfamiliar periodic signal."
+    },
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Fourier series",
+        "url": "https://en.wikipedia.org/wiki/Fourier_series",
+        "note": "Reference for decomposing periodic functions into sinusoids.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Hear the harmonics",
+        "kind": "computation",
+        "body": "Using any online Fourier-series or additive-synthesis tool (or a few lines of Python with numpy), add a fundamental sine wave to its 3rd and 5th harmonics at decreasing amplitude and observe how the combined waveform starts to look like a square wave."
+      }
+    ]
+  },
+  {
+    "id": "fourier-uncertainty",
+    "title": "The Fourier Uncertainty Bound",
+    "type": "math",
+    "cluster": "uncertainty-1927",
+    "summary": "For any function and its Fourier transform, the product of their spreads obeys a universal lower bound: Δx·Δk ≥ 1/2.",
+    "body": "Take any function $f(x)$ and its Fourier transform $\\hat f(k)$. Normalize $|f|^2$ and $|\\hat f|^2$ so each integrates to 1, and treat them as weighting functions in the sense of the probability-standard-deviation node — giving spreads $\\Delta x$ and $\\Delta k$. A general fact about Fourier transform pairs (provable via the Cauchy–Schwarz inequality, independent of what $f$ represents) is that $\\Delta x \\cdot \\Delta k \\geq \\tfrac{1}{2}$, with equality exactly for a Gaussian. This is true for a sound envelope, a radio pulse, or a ripple on a pond — no physics has been assumed. This node deliberately stays inside pure mathematics. Turning $\\Delta x$ and $\\Delta k$ into a *physical* position–momentum uncertainty needs two more ingredients that do not exist yet in this tree: the de Broglie relation $p = \\hbar k$, and the Born rule's probability interpretation of $|\\psi|^2$. Both arrive later as explicit, visible postulate nodes. Attaching physical meaning to $\\Delta x$ here, before those postulates are on the table, is exactly the kind of hidden assumption this project exists to prevent — treating 'Δx is a standard deviation' as if it already meant something physical was the original sin this whole tree is designed to avoid repeating.",
+    "tiers": {
+      "t1": "Can state that Δx·Δk ≥ 1/2 is a general property of Fourier transform pairs, not yet a physical or quantum statement, and can identify the error of assuming otherwise at this stage.",
+      "t2": "Can compute Δx and Δk for a Gaussian wave packet and confirm it saturates the bound.",
+      "t3": "Can apply the bound to an unfamiliar Fourier-pair scenario (e.g. relating a radio pulse's duration and bandwidth)."
+    },
+    "resources": [
+      {
+        "kind": "video",
+        "title": "3Blue1Brown — The more general uncertainty principle, regarding Fourier transforms",
+        "url": "https://www.youtube.com/watch?v=MBnnXbOM5S4",
+        "note": "Named as this node's signature resource in ARCHITECTURE.md §10.1.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Whistle vs. snap spectrogram",
+        "kind": "home-experiment",
+        "body": "In Audacity (or any spectrogram tool), record yourself whistling a long steady note, then record a single sharp snap or clap. Compare their spectrograms: the whistle is narrow in frequency but spread out in time; the snap is the opposite. This is Δx·Δk ≥ 1/2 made audible."
+      }
+    ]
+  },
+  {
+    "id": "harmonic-oscillator",
+    "title": "The Harmonic Oscillator",
+    "type": "concept",
+    "cluster": "uncertainty-1927",
+    "summary": "A mass under a restoring force proportional to displacement oscillates as x(t) = A cos(ωt + φ), with ω = √(k/m).",
+    "body": "A mass $m$ on a spring with spring constant $k$ feels a restoring force $F=-kx$ (Hooke's law) proportional to its displacement from equilibrium. Newton's second law then gives the equation of motion $\\ddot x = -\\omega^2 x$ with $\\omega = \\sqrt{k/m}$, whose general solution is $x(t) = A\\cos(\\omega t + \\phi)$ for any amplitude $A$ and phase $\\phi$ — a fact used directly in the next node, superposition. The period $T = 2\\pi/\\omega$ depends on $k$ and $m$ but, notably, not on the amplitude $A$: a wider swing and a narrower swing take the same time.",
+    "tiers": {
+      "t1": "Can state that SHM period is independent of amplitude and depends on √m, and can spot common errors (amplitude affecting period, mass not affecting period, or treating the restoring force as constant rather than proportional to displacement).",
+      "t2": "Can differentiate x(t) = A cos(ωt+φ) to get velocity and acceleration, and can relate ω, k, m, and the period T.",
+      "t3": "Can apply SHM analysis to an unfamiliar oscillating system."
+    },
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Simple harmonic motion",
+        "url": "https://en.wikipedia.org/wiki/Simple_harmonic_motion",
+        "note": "Reference for the equation of motion and its solution.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Time it at two amplitudes",
+        "kind": "home-experiment",
+        "body": "Hang a weight on a rubber band or spring (or use a pendulum at small angles). Time 10 oscillations at a small amplitude, then 10 oscillations at a larger amplitude. Confirm the period per oscillation is approximately the same both times."
+      }
+    ]
+  },
+  {
+    "id": "superposition",
+    "title": "Superposition",
+    "type": "concept",
+    "cluster": "uncertainty-1927",
+    "summary": "If an equation of motion is linear, any weighted sum of solutions is itself a solution.",
+    "body": "An equation is linear when it involves only the first power of the unknown function and its derivatives (no $x^2$, no $x\\dot x$, and so on). For a linear equation, if $x_1(t)$ and $x_2(t)$ are each solutions, then so is $c_1 x_1(t) + c_2 x_2(t)$ for any constants $c_1, c_2$ — the superposition principle. The harmonic oscillator's equation $\\ddot x = -\\omega^2 x$ is linear, so any combination of a cosine and sine solution at the *same* $\\omega$ is itself a solution. This is purely a statement about linear differential equations; it applies equally to waves on a string, electric circuits, or (far later in this tree, once the relevant postulates exist) quantum states — but the general principle here doesn't depend on which of those you have in mind.",
+    "tiers": {
+      "t1": "Can state the superposition principle and identify when it fails (nonlinear equations, or combining solutions of two genuinely different equations).",
+      "t2": "Can verify that a linear combination of two known solutions of a given linear equation is itself a solution.",
+      "t3": "Can apply superposition to an unfamiliar linear system."
+    },
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Superposition principle",
+        "url": "https://en.wikipedia.org/wiki/Superposition_principle",
+        "note": "Reference for linearity and the superposition principle.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Superpose two springs' worth of motion",
+        "kind": "cross-reference",
+        "body": "Cross-check against a textbook or Wikipedia derivation that a sum of two sinusoidal solutions to the same linear oscillator equation is itself a solution, by substituting the sum back into the equation of motion."
+      }
+    ]
+  },
+  {
+    "id": "wave-packets",
+    "title": "Wave Packets",
+    "type": "concept",
+    "cluster": "uncertainty-1927",
+    "summary": "Superposing waves across a range of frequencies localizes them into a packet; phase velocity and group velocity need not agree.",
+    "body": "A single sinusoidal wave extends over all space with one exact wavenumber $k$: perfectly spread in $x$, perfectly localized in $k$. Superposing many sinusoids across a spread of wavenumbers $\\Delta k$ (as in fourier-analysis) can cancel everything outside a localized region, producing a wave packet with finite spread $\\Delta x$ — trading one kind of spread for the other, exactly as the Fourier uncertainty bound describes. A wave packet has two characteristic speeds: the phase velocity $v_p = \\omega/k$ of its individual crests, and the group velocity $v_g = d\\omega/dk$ of its overall envelope. When $\\omega$ is proportional to $k$ (non-dispersive), the two agree; when the relation between $\\omega$ and $k$ is curved (dispersive), they generally don't.",
+    "tiers": {
+      "t1": "Can state that a wave packet is built from superposing many frequencies, and distinguish phase from group velocity, spotting the error of assuming they're always equal.",
+      "t2": "Can compute phase velocity and group velocity from a given dispersion relation ω(k).",
+      "t3": "Can apply phase/group velocity reasoning to an unfamiliar dispersion relation."
+    },
+    "resources": [
+      {
+        "kind": "interactive",
+        "title": "PhET — Fourier: Making Waves",
+        "url": "https://phet.colorado.edu/en/simulations/fourier-making-waves",
+        "note": "Has a dedicated Wave Packet screen for building and observing packets directly.",
+        "tier": 2
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Build a packet from sines",
+        "kind": "computation",
+        "body": "Using the PhET simulation above (or a few lines of Python with numpy), sum several sine waves with nearby frequencies and equal amplitude. Confirm you see a localized envelope rather than a spread-out wave, and that adding more frequencies narrows the envelope further."
+      }
+    ]
+  },
+  {
+    "id": "youngs-double-slit",
+    "title": "Young's Double Slit",
+    "type": "evidence",
+    "cluster": "uncertainty-1927",
+    "summary": "Light passing through two closely spaced slits produces an interference pattern; the same pattern builds up even one particle at a time.",
+    "body": "In 1801, Thomas Young shone light through two closely spaced slits and observed alternating bright and dark bands on a screen — an interference pattern, exactly what the superposition of two overlapping waves produces, and evidence that light behaves as a wave. Much later (electron-diffraction versions through thin films appeared in 1927; a widely cited single-electron demonstration was performed by Tonomura and collaborators in 1989), the experiment was repeated with electrons sent through one at a time. Each electron still arrives as a single localized spot, like a particle — but after enough of them accumulate, the same interference pattern emerges. No single electron interferes with another; whatever is doing the interfering builds up a pattern predicting where a *given* electron is more or less likely to land. That statistical, one-at-a-time character is exactly the puzzle the Born rule is built to resolve.",
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Feynman Lectures on Physics, Vol. I, Ch. 37 — Quantum Behavior",
+        "url": "https://www.feynmanlectures.caltech.edu/I_37.html",
+        "note": "The classic exposition of the electron double-slit experiment and why it's puzzling.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "See fringes with a laser pointer",
+        "kind": "home-experiment",
+        "body": "Shine a laser pointer through two closely spaced slits (or a single strand of hair held taut, using diffraction rather than a true double slit) onto a wall a few meters away. Observe the banded interference/diffraction pattern directly."
+      },
+      {
+        "title": "Cross-check the puzzle",
+        "kind": "cross-reference",
+        "body": "Read Feynman's account of the electron double-slit experiment (linked above) and confirm you can restate why single-particle arrival plus statistical interference is puzzling for a purely classical picture."
+      }
+    ]
+  },
+  {
+    "id": "photoelectric-effect",
+    "title": "The Photoelectric Effect",
+    "type": "evidence",
+    "cluster": "uncertainty-1927",
+    "summary": "Light ejects electrons from a metal surface with kinetic energy that depends on frequency, not intensity, and only above a threshold frequency.",
+    "body": "Heinrich Hertz noticed in 1887 that ultraviolet light helped trigger a spark discharge; Philipp Lenard's more careful measurements around 1902 pinned down the strange part: the kinetic energy of ejected electrons depends only on the light's frequency, not its intensity, and no electrons are ejected at all below some threshold frequency — however bright the light. A classical wave picture predicts the opposite: more intense light should deliver more energy per electron, with no sharp frequency threshold. This mismatch between prediction and measurement is exactly what the next node's postulate is built to resolve.",
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Photoelectric effect",
+        "url": "https://en.wikipedia.org/wiki/Photoelectric_effect",
+        "note": "Reference for the frequency-threshold data and its history.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Slope of stopping voltage vs. frequency",
+        "kind": "computation",
+        "body": "Find a published table or graph of stopping voltage vs. light frequency for a photoelectric metal (many modern-physics textbooks include one). Compute the slope and confirm it comes out close to h/e (Planck's constant divided by the electron charge)."
+      },
+      {
+        "title": "Cross-check the classical mismatch",
+        "kind": "cross-reference",
+        "body": "Cross-reference a textbook account of the photoelectric effect and confirm you can state, in your own words, what a classical wave picture predicts and how the measured data contradicts it."
+      }
+    ]
+  },
+  {
+    "id": "planck-einstein-relation",
+    "title": "The Planck–Einstein Relation",
+    "type": "postulate",
+    "subtype": "physical",
+    "status": "active",
+    "cluster": "uncertainty-1927",
+    "summary": "Light of frequency f is absorbed and emitted in discrete quanta (photons) of energy E = hf.",
+    "body": "Max Planck introduced the constant h in 1900 to fit the blackbody radiation spectrum, treating it as a property of how oscillators exchange energy with a cavity. In 1905, Einstein made a bolder claim — the one this node is about: light itself is *made of* discrete quanta, each carrying energy $E=hf$, regardless of what's absorbing or emitting it. This directly explains the photoelectric effect's puzzles: a single photon either has enough energy to eject an electron or it doesn't (explaining the threshold frequency), and a brighter light just means more photons, not more energetic ones (explaining why intensity doesn't raise the ejected electrons' energy). This is a postulate, not a derivation — nothing so far in this tree forces light to be quantized; it is adopted because it explains data that the classical wave picture cannot.",
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Photoelectric effect",
+        "url": "https://en.wikipedia.org/wiki/Photoelectric_effect",
+        "note": "Covers Einstein's 1905 explanation via light quanta.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Photon energy for visible light",
+        "kind": "computation",
+        "body": "Using E=hf, compute the photon energy (in electron-volts) for light near the middle of the visible spectrum (frequency roughly 5×10^14 Hz). Confirm it comes out to a few electron-volts, the right order of magnitude for visible-light photon energies."
+      },
+      {
+        "title": "Cross-check the postulate's scope",
+        "kind": "cross-reference",
+        "body": "Cross-reference a textbook or Wikipedia account and confirm what, specifically, Einstein's 1905 postulate claims (light is quantized) versus what Planck's original 1900 argument claimed (oscillator energy exchange is quantized) — they are related but not identical claims."
+      }
+    ]
+  },
+  {
+    "id": "de-broglie",
+    "title": "The de Broglie Hypothesis",
+    "type": "postulate",
+    "subtype": "physical",
+    "status": "active",
+    "cluster": "uncertainty-1927",
+    "summary": "Matter has a wavelength too: λ = h/p, by symmetry with the photon relation.",
+    "basis": {
+      "modern": {
+        "type": "math",
+        "note": "Under the Schrödinger-equation axioms (a later node in this tree), a free particle's plane-wave solution has momentum p related to wavenumber k by p=ħk, making λ=h/p a derived consequence rather than an independent postulate."
+      }
+    },
+    "body": "In his 1924 PhD thesis, Louis de Broglie made a symmetry argument: if light — long understood as a wave — turns out to also behave like a stream of particles (photons, each with momentum $p=h/\\lambda$ via the Planck–Einstein relation), then perhaps matter — long understood as particles — also has a wave aspect, with wavelength $\\lambda = h/p$. At the time this was almost pure aesthetics; the direct experimental test (davisson-germer) was still three years away. Historically, this is a postulate: an axiom adopted for its explanatory promise and symmetry, not derived from prior results in this tree. (Once the Schrödinger equation exists, in a later part of this tree, the same relation follows as a theorem from a free particle's plane-wave solutions — the basis toggle on this node shows that shift explicitly.)",
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Matter wave",
+        "url": "https://en.wikipedia.org/wiki/Matter_wave",
+        "note": "Reference for de Broglie's 1924 hypothesis and its later derivation.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "de Broglie wavelength of an accelerated electron",
+        "kind": "computation",
+        "body": "Compute the de Broglie wavelength of an electron accelerated through a few hundred volts (λ = h / p, with p from the kinetic energy gained). Confirm it comes out on the order of picometers — comparable to the spacing between atomic planes in a crystal, which is exactly why crystals can diffract electrons (the next node)."
+      },
+      {
+        "title": "Cross-check the symmetry argument",
+        "kind": "cross-reference",
+        "body": "Cross-reference a textbook or Wikipedia account of de Broglie's original reasoning and confirm you can restate the photon/matter symmetry argument in your own words."
+      }
+    ]
+  },
+  {
+    "id": "davisson-germer",
+    "title": "Davisson–Germer",
+    "type": "evidence",
+    "cluster": "uncertainty-1927",
+    "summary": "Electrons scattered off a nickel crystal in 1927 produced a diffraction pattern matching de Broglie's predicted wavelength.",
+    "body": "Clinton Davisson and Lester Germer, studying electron scattering off a nickel target at Bell Labs, accidentally obtained a crystalline nickel surface after an oxidation accident forced them to anneal the sample. The recrystallized surface acted as a diffraction grating for the electron beam, producing an intensity pattern with peaks at angles matching Bragg diffraction — the same phenomenon used to diffract X-rays off crystal planes — with a wavelength matching de Broglie's $\\lambda=h/p$ prediction for the electrons' momentum. This is direct, quantitative confirmation of the de Broglie hypothesis, published in 1927, three years after de Broglie's original conjecture.",
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Davisson–Germer experiment",
+        "url": "https://en.wikipedia.org/wiki/Davisson%E2%80%93Germer_experiment",
+        "note": "Reference for the experimental setup and result.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Back out the electron wavelength from the diffraction angle",
+        "kind": "computation",
+        "body": "Using Bragg's law and the nickel lattice spacing together with the experiment's reported diffraction angle, compute the electron wavelength implied by the data, and compare it to the de Broglie prediction for the beam's accelerating voltage."
+      },
+      {
+        "title": "Cross-check the original result",
+        "kind": "cross-reference",
+        "body": "Cross-reference a textbook or Wikipedia summary of the Davisson–Germer experiment and confirm the reported wavelength match to the de Broglie prediction."
+      }
+    ]
+  },
+  {
+    "id": "born-rule",
+    "title": "The Born Rule",
+    "type": "postulate",
+    "subtype": "physical",
+    "status": "active",
+    "cluster": "uncertainty-1927",
+    "summary": "The probability of finding a particle at a given location is proportional to |ψ|², the squared magnitude of its wavefunction.",
+    "body": "Max Born, working on the quantum theory of collisions in 1926, proposed the rule this node is named for: if a particle's state is described by a wavefunction $\\psi$, the probability of finding it in some region is $\\int |\\psi|^2$ over that region (for this to work, $\\psi$ must be normalized so the integral over all space is 1). This is precisely what resolves the double-slit puzzle: no single electron interferes with anything, but $|\\psi|^2$ — built from the superposed wave — predicts the statistical distribution of where many independently-fired electrons land. Like every postulate in this tree, this is an interpretive choice, not a derivation: nothing forces probability, specifically, onto the wavefunction. It is adopted because it is the interpretation that correctly predicts every statistical measurement performed on quantum systems since.",
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Born rule",
+        "url": "https://en.wikipedia.org/wiki/Born_rule",
+        "note": "Reference for the postulate and its 1926 origin.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Integrate |psi|^2 over a sub-region",
+        "kind": "computation",
+        "body": "Given a simple normalized piecewise-constant wavefunction on an interval (choose your own values, checking that $\\int|\\psi|^2=1$ over the whole interval), integrate $|\\psi|^2$ over a sub-region and confirm the result is a valid probability between 0 and 1."
+      },
+      {
+        "title": "Cross-check the resolution it offers",
+        "kind": "cross-reference",
+        "body": "Cross-reference the youngs-double-slit node's puzzle and confirm, in your own words, how the Born rule resolves it: single-particle arrival plus a statistical interference pattern."
+      }
+    ]
+  },
+  {
+    "id": "scattering-counts",
+    "title": "Scattering Counts",
+    "type": "evidence",
+    "cluster": "uncertainty-1927",
+    "summary": "The angular distribution of particles counted after a scattering experiment matches the |ψ|² prediction for the scattered wavefunction.",
+    "body": "Born's original 1926 papers were not about the double-slit at all — they were about collision theory: fire a particle at a target and ask what angular distribution of scattered particles comes out. Solving the relevant wave equation gives a scattered wavefunction whose $|\\psi|^2$, by the Born rule, predicts exactly the angular distribution of counts a detector array should register. This is the postulate's original home turf, and scattering experiments (from Rutherford-style setups reinterpreted quantum-mechanically to modern electron- and neutron-scattering measurements) have continued to match the $|\\psi|^2$ prediction ever since.",
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Born rule",
+        "url": "https://en.wikipedia.org/wiki/Born_rule",
+        "note": "Covers the rule's origin in Born's 1926 collision-theory papers.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Cross-check the collision-theory origin",
+        "kind": "cross-reference",
+        "body": "Cross-reference a textbook or Wikipedia account of Born's original 1926 collision-theory motivation and confirm you can restate why scattering data was the first place |psi|^2 was interpreted as a probability."
+      },
+      {
+        "title": "Counts as a probability density",
+        "kind": "computation",
+        "body": "Given a hypothetical table of detector counts at several scattering angles, normalize the counts to sum to 1 and confirm the result behaves like a discrete probability distribution (compare to the probability-stddev node's definitions)."
+      }
+    ]
+  },
+  {
+    "id": "observables-only",
+    "title": "Observables Only",
+    "type": "postulate",
+    "subtype": "methodological",
+    "status": "relaxed",
+    "cluster": "uncertainty-1927",
+    "summary": "A methodological stance, not a claim about nature: physical theories should only refer to measurable quantities, never unobservable pictures like electron orbits.",
+    "body": "In his 1925 paper founding matrix mechanics, Werner Heisenberg adopted a deliberately restrictive methodological stance, influenced by the positivism of physicist-philosophers like Ernst Mach: a theory of the atom should be built only out of quantities that can actually be measured — spectral line frequencies and intensities — and should not refer to unobservable pictures like electron orbits or trajectories (the Bohr–Sommerfeld model's stock in trade). This is a postulate about how to *do* physics, not a postulate about nature, which is why its subtype is methodological rather than physical. Its status here is relaxed, not falsified: it was never contradicted by evidence, it was simply set aside once Schrödinger's wave mechanics (a later node in this tree) made visualizable wavefunction pictures useful again, and later interpretations of quantum mechanics (some realist, some not) have continued to revisit the question of what, if anything, is really there between measurements.",
+    "resources": [
+      {
+        "kind": "text",
+        "title": "Wikipedia — Matrix mechanics",
+        "url": "https://en.wikipedia.org/wiki/Matrix_mechanics",
+        "note": "Reference for Heisenberg's 1925 paper and its methodological framing.",
+        "tier": 1
+      }
+    ],
+    "checkpoints": [
+      {
+        "title": "Cross-check Heisenberg's own framing",
+        "kind": "cross-reference",
+        "body": "Cross-reference a secondary account of Heisenberg's 1925 paper and confirm you can restate, in your own words, what counted as an 'observable' in his framework and what didn't."
+      },
+      {
+        "title": "Cross-check the later relaxation",
+        "kind": "cross-reference",
+        "body": "Cross-reference a discussion of interpretations of quantum mechanics (e.g. the Wikipedia article on interpretations of quantum mechanics) and identify at least one interpretation that explicitly revisits or rejects the observables-only stance."
+      }
+    ]
+  }
+]

@@ -82,5 +82,110 @@
     "kind": "requires",
     "tierRequired": 1,
     "note": "Delta-x and Delta-k are defined as standard deviations of the normalized |f|^2 and |f-hat|^2."
+  },
+  {
+    "from": "superposition",
+    "to": "youngs-double-slit",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Interference fringes are the superposition of two overlapping waves."
+  },
+  {
+    "from": "superposition",
+    "to": "photoelectric-effect",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Appreciating why the photoelectric data is puzzling requires knowing the classical wave prediction it contradicts."
+  },
+  {
+    "from": "youngs-double-slit",
+    "to": "born-rule",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "The single-particle statistical buildup is the puzzle the Born rule is built to resolve."
+  },
+  {
+    "from": "youngs-double-slit",
+    "to": "born-rule",
+    "kind": "supports",
+    "weight": 4,
+    "note": "Single-particle interference buildup strongly motivates a statistical interpretation of |psi|^2, though it is an interpretive leap rather than a direct measurement of a probability."
+  },
+  {
+    "from": "photoelectric-effect",
+    "to": "planck-einstein-relation",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "The postulate exists specifically to explain this data."
+  },
+  {
+    "from": "photoelectric-effect",
+    "to": "planck-einstein-relation",
+    "kind": "supports",
+    "weight": 5,
+    "note": "Direct, quantitative, hard-to-explain-classically evidence: the frequency threshold and intensity-independence of ejected-electron energy."
+  },
+  {
+    "from": "planck-einstein-relation",
+    "to": "de-broglie",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "De Broglie's symmetry argument starts from light's established particle-like quantization."
+  },
+  {
+    "from": "planck-einstein-relation",
+    "to": "de-broglie",
+    "kind": "supports",
+    "weight": 2,
+    "note": "Aesthetic symmetry with the photon relation, not direct evidence -- ARCHITECTURE.md's own calibration example for this exact edge."
+  },
+  {
+    "from": "fourier-analysis",
+    "to": "de-broglie",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Assigning matter a wavelength/wavenumber relies on the wave concepts fourier-analysis establishes."
+  },
+  {
+    "from": "de-broglie",
+    "to": "davisson-germer",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Understanding what the experiment tests requires already having de Broglie's predicted wavelength on the table."
+  },
+  {
+    "from": "davisson-germer",
+    "to": "de-broglie",
+    "kind": "supports",
+    "weight": 5,
+    "note": "Direct, quantitative confirmation of the predicted wavelength via electron diffraction."
+  },
+  {
+    "from": "probability-stddev",
+    "to": "born-rule",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "The Born rule interprets |psi|^2 as a probability density; understanding a probability density requires the probability-stddev node's groundwork."
+  },
+  {
+    "from": "wave-packets",
+    "to": "born-rule",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "The rule applies to a localized wavefunction/wave packet, not just an abstract wave."
+  },
+  {
+    "from": "born-rule",
+    "to": "scattering-counts",
+    "kind": "requires",
+    "tierRequired": 1,
+    "note": "Understanding scattering-counts as confirmatory evidence requires already knowing what the Born rule claims."
+  },
+  {
+    "from": "scattering-counts",
+    "to": "born-rule",
+    "kind": "supports",
+    "weight": 4,
+    "note": "Born's own original motivating context (1926 collision theory), an interpretive application rather than a direct, independent measurement of a probability."
   }
 ]
